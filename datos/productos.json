@@ -1,5 +1,30 @@
 [
   {
+    "slug": "prueba",
+    "nombre": "Prueba",
+    "marca": "Sin marca",
+    "tipo": "semiautomatica",
+    "subtitulo": "",
+    "descripcion": "",
+    "calibre": "",
+    "capacidad": "",
+    "peso": "",
+    "longitud": "",
+    "material": "",
+    "sistema": "",
+    "acabado": "",
+    "incluye": "",
+    "sku": "",
+    "estado": "bodega",
+    "existencias": 0,
+    "precio": null,
+    "abono": null,
+    "seriales": [],
+    "imagenes": [
+      "/productos/prueba/1789549233063-1.jpg"
+    ]
+  },
+  {
     "slug": "zoraki-906",
     "nombre": "Zoraki 906",
     "marca": "Zoraki",
