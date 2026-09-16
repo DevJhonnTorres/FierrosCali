@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0e0d0c; color: #f2efe9; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #e08a2e; text-decoration: none; }
+    a:hover { color: #f5a94f; }
+    h1, h2 { font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif; font-weight: 400; margin: 0; letter-spacing: -0.02em; line-height: 1.02; }
+    p { margin: 0; text-wrap: pretty; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+  </style>
+</helmet>
+
+<div style="display: flex; align-items: center; justify-content: center; width: 620px; height: 700px; padding: 30px; background: radial-gradient(520px 340px at 50% 28%, #211d19 0%, #0e0d0c 70%)">
+  <div style="display: flex; flex-direction: column; gap: 26px; width: 100%; padding: 40px; background: #1a1715; border: 1px solid #332f2c">
+
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141312" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h13v5h-4l-1 3H8l-1-3H3Z"/><path d="M12 16l-1 5h5l1-5"/></svg>
+      </div>
+      <div style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 18px">FIERROS CALI</div>
+    </div>
+
+    <div style="height: 1px; background: #2b2724"></div>
+
+    <div style="display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; border: 3px solid {{accent}}; align-self: center">
+      <span style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 34px; color: {{accent}}">18+</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; text-align: center">
+      <h2 style="font-size: 30px">ESTE SITIO ES SOLO<br>PARA MAYORES DE EDAD</h2>
+      <p style="font-size: 15.5px; line-height: 1.55; color: #9a938b">Vendemos armas traumáticas y munición no letal bajo el Decreto 1417 de 2021. Para entrar tenés que ser mayor de 18 años.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 11px">
+      <div style="display: flex; align-items: center; justify-content: center; height: 56px; background: {{accent}}; color: #141312; font-size: 15.5px; font-weight: 700; letter-spacing: 0.02em">SÍ, SOY MAYOR DE 18 AÑOS</div>
+      <div style="display: flex; align-items: center; justify-content: center; height: 52px; border: 1px solid #4a443e; color: #b9b0a6; font-size: 15px; font-weight: 600">No, salir del sitio</div>
+    </div>
+
+    <div style="display: flex; gap: 11px; padding: 16px 18px; background: #221c18">
+      <svg viewBox="0 0 24 24" width="17" height="17" style="flex-shrink: 0; margin-top: 1px" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 15H4Z"/><path d="M12 9v4"/><path d="M12 15.5v.01"/></svg>
+      <p style="font-size: 12.5px; line-height: 1.55; color: #8d857d">Confirmar la edad no habilita la compra. Para ver precios y reservar necesitás además un permiso vigente del DCCA verificado por nosotros.</p>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#e08a2e","options":["#e08a2e","#c9a227","#2fa96b","#d9524a"],"section":"Marca"},"$preview":{"width":620,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#e08a2e' };
+  }
+}
+</script>
+</body>
+</html>

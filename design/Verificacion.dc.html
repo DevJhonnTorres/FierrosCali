@@ -1,0 +1,188 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141312; color: #f2efe9; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #e08a2e; text-decoration: none; }
+    a:hover { color: #f5a94f; }
+    h1, h2, h3 { font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif; font-weight: 400; margin: 0; letter-spacing: -0.02em; line-height: 1.02; }
+    p { margin: 0; text-wrap: pretty; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+  </style>
+</helmet>
+
+<div style="width: 1160px; background: #141312">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 44px; border-bottom: 1px solid #262220; background: #171514">
+    <div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#141312" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h13v5h-4l-1 3H8l-1-3H3Z"/><path d="M12 16l-1 5h5l1-5"/></svg>
+    </div>
+    <div style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 18px">FIERROS CALI</div>
+    <div style="flex-grow: 1"></div>
+    <span class="mn" style="font-size: 12px; color: #6f6862">PASO 2 DE 3</span>
+  </div>
+
+  <!-- Barra de pasos -->
+  <div style="display: flex; gap: 0; padding: 0 44px; border-bottom: 1px solid #262220; background: #171514">
+    <div style="display: flex; align-items: center; gap: 12px; padding: 22px 30px 22px 0">
+      <span style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: #2c4a36">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#74d19a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+      </span>
+      <span style="font-size: 14.5px; font-weight: 600; color: #74d19a">Edad confirmada</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 22px 30px; border-bottom: 3px solid {{accent}}">
+      <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: {{accent}}; color: #141312; font-size: 13px; font-weight: 600">2</span>
+      <span style="font-size: 14.5px; font-weight: 700">Identidad y permiso</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; padding: 22px 30px">
+      <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid #4a443e; color: #6f6862; font-size: 13px">3</span>
+      <span style="font-size: 14.5px; font-weight: 600; color: #6f6862">Revisión</span>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 40px; padding: 40px 44px 52px">
+
+    <!-- Formulario -->
+    <div style="display: flex; flex-direction: column; gap: 28px; flex-grow: 1">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="font-size: 34px">VERIFICÁ TU PERMISO</h2>
+        <p style="font-size: 15.5px; line-height: 1.55; color: #9a938b; max-width: 560px">Sin este paso no se muestran precios ni se puede reservar. Los datos se cotejan contra el permiso expedido por el Departamento Control Comercio de Armas.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Titular</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13.5px; font-weight: 600; color: #b9b0a6">Nombre completo</span>
+            <div style="display: flex; align-items: center; height: 50px; padding: 0 15px; background: #1c1a18; border: 1px solid #332f2c; font-size: 15px; color: #f2efe9">Juan Esteban Rivera</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13.5px; font-weight: 600; color: #b9b0a6">Cédula de ciudadanía</span>
+            <div style="display: flex; align-items: center; height: 50px; padding: 0 15px; background: #1c1a18; border: 1px solid #332f2c; font-size: 15px; color: #f2efe9" class="mn">1.144.___.___</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Permiso DCCA</span>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13.5px; font-weight: 600; color: #b9b0a6">Tipo de permiso</span>
+          <div style="display: flex; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px; background: #221c18; border: 1px solid {{accent}}">
+              <span style="width: 15px; height: 15px; border-radius: 50%; border: 4px solid {{accent}}"></span>
+              <span style="font-size: 14.5px; font-weight: 600">Tenencia</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 18px; background: #1c1a18; border: 1px solid #332f2c">
+              <span style="width: 15px; height: 15px; border-radius: 50%; border: 1px solid #4a443e"></span>
+              <span style="font-size: 14.5px; font-weight: 600; color: #b9b0a6">Porte</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13.5px; font-weight: 600; color: #b9b0a6">Número de permiso</span>
+            <div style="display: flex; align-items: center; height: 50px; padding: 0 15px; background: #1c1a18; border: 1px solid #332f2c; font-size: 15px; color: #6f6862" class="mn">Ej. 000-000-000000</div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13.5px; font-weight: 600; color: #b9b0a6">Vigente hasta</span>
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 15px; background: #1c1a18; border: 1px solid #332f2c">
+              <span class="mn" style="font-size: 15px; color: #6f6862">DD / MM / AAAA</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#6f6862" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Documentos</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; align-items: center; gap: 14px; padding: 18px; background: #1c2a20; border: 1px solid #2c4a36">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#74d19a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg>
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 14.5px; font-weight: 600">Cédula, ambas caras</span>
+              <span class="mn" style="font-size: 12px; color: #74d19a">cedula-frente-respaldo.pdf</span>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 14px; padding: 18px; background: #1c1a18; border: 1px dashed #4a443e">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#7c746c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 16v3h16v-3"/></svg>
+            <div style="display: flex; flex-direction: column; gap: 3px">
+              <span style="font-size: 14.5px; font-weight: 600; color: #b9b0a6">Permiso escaneado</span>
+              <span class="mn" style="font-size: 12px; color: #6f6862">PDF o JPG, máx. 8 MB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 13px; padding-top: 4px">
+        <div style="display: flex; gap: 12px">
+          <span style="flex-shrink: 0; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; background: {{accent}}; margin-top: 2px">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#141312" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          </span>
+          <span style="font-size: 14px; line-height: 1.5; color: #b9b0a6">Declaro bajo la gravedad de juramento que el permiso es mío, está vigente y no ha sido suspendido ni cancelado.</span>
+        </div>
+        <div style="display: flex; gap: 12px">
+          <span style="flex-shrink: 0; width: 18px; height: 18px; border: 1px solid #4a443e; margin-top: 2px"></span>
+          <span style="font-size: 14px; line-height: 1.5; color: #b9b0a6">Autorizo el tratamiento de mis datos personales y la consulta de mi permiso conforme a la Ley 1581 de 2012.</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; padding-top: 6px">
+        <div style="display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 34px; background: {{accent}}; color: #141312; font-size: 15.5px; font-weight: 700">ENVIAR A VERIFICACIÓN</div>
+        <div style="display: flex; align-items: center; justify-content: center; height: 56px; padding: 0 28px; border: 1px solid #4a443e; font-size: 15px; font-weight: 600; color: #b9b0a6">Guardar y seguir después</div>
+      </div>
+    </div>
+
+    <!-- Lateral -->
+    <div style="display: flex; flex-direction: column; gap: 18px; width: 340px">
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #1c1a18; border-top: 3px solid {{accent}}">
+        <span style="font-size: 16px; font-weight: 700">Qué pasa después</span>
+        <div style="display: flex; gap: 12px">
+          <span class="mn" style="flex-shrink: 0; font-size: 12px; color: {{accent}}; padding-top: 2px">01</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #9a938b">Revisamos los documentos en menos de 24 horas hábiles.</span>
+        </div>
+        <div style="display: flex; gap: 12px">
+          <span class="mn" style="flex-shrink: 0; font-size: 12px; color: #6f6862; padding-top: 2px">02</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #9a938b">Te llega un correo con el resultado y, si algo falta, qué corregir.</span>
+        </div>
+        <div style="display: flex; gap: 12px">
+          <span class="mn" style="flex-shrink: 0; font-size: 12px; color: #6f6862; padding-top: 2px">03</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #9a938b">La cuenta queda habilitada hasta la fecha de vencimiento del permiso.</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 22px; background: #1a1715; border: 1px solid #2b2724">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#9a938b" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+          <span style="font-size: 14.5px; font-weight: 700">Tus documentos</span>
+        </div>
+        <p style="font-size: 13.5px; line-height: 1.55; color: #8d857d">Se guardan cifrados, los ve solo el equipo de verificación y se eliminan al vencer el permiso o cuando lo pidás.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 22px; background: #1a1715; border: 1px solid #2b2724">
+        <span style="font-size: 14.5px; font-weight: 700">¿Todavía no tenés permiso?</span>
+        <p style="font-size: 13.5px; line-height: 1.55; color: #8d857d">Te acompañamos el trámite completo: requisitos, radicación y seguimiento.</p>
+        <a href="#" style="font-size: 14px; font-weight: 600">Ver cómo se saca →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#e08a2e","options":["#e08a2e","#c9a227","#2fa96b","#d9524a"],"section":"Marca"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#e08a2e' };
+  }
+}
+</script>
+</body>
+</html>

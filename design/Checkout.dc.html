@@ -1,0 +1,192 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141312; color: #f2efe9; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #e08a2e; text-decoration: none; }
+    a:hover { color: #f5a94f; }
+    h1, h2, h3 { font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif; font-weight: 400; margin: 0; letter-spacing: -0.02em; line-height: 1.02; }
+    p { margin: 0; text-wrap: pretty; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+  </style>
+</helmet>
+
+<div style="width: 1280px; background: #141312">
+
+  <div style="display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 48px; border-bottom: 1px solid #262220; background: #171514">
+    <div style="width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#141312" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h13v5h-4l-1 3H8l-1-3H3Z"/><path d="M12 16l-1 5h5l1-5"/></svg>
+    </div>
+    <div style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 18px">FIERROS CALI</div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; align-items: center; gap: 9px">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#74d19a" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+      <span class="mn" style="font-size: 12px; color: #74d19a">RESERVA SEGURA</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; padding: 36px 48px 28px">
+    <h1 style="font-size: 40px">CONFIRMAR RESERVA</h1>
+    <p style="font-size: 15.5px; color: #8d857d">Apartás el serial con un abono. El saldo y la entrega se cierran presencialmente.</p>
+  </div>
+
+  <div style="display: flex; gap: 36px; padding: 0 48px 56px">
+
+    <div style="display: flex; flex-direction: column; gap: 26px; flex-grow: 1">
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: #1c2a20; border: 1px solid #2c4a36">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#74d19a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg>
+        <span style="font-size: 14.5px; color: #a5d9bb">Permiso de tenencia N.º [NÚMERO] verificado · vigente hasta [FECHA]</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: {{accent}}; color: #141312; font-size: 13px; font-weight: 600">1</span>
+          <h3 style="font-size: 19px">Punto y fecha de entrega</h3>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 11px">
+          <div style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #221c18; border: 1px solid {{accent}}">
+            <span style="flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; border: 5px solid {{accent}}"></span>
+            <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+              <span style="font-size: 15.5px; font-weight: 700">Tienda Fierros Cali · [DIRECCIÓN PENDIENTE]</span>
+              <span style="font-size: 13.5px; color: #8d857d">Lunes a sábado, 9:00 a 18:00 · entrega con acta el mismo día</span>
+            </div>
+            <span class="mn" style="font-size: 13px; color: #74d19a">SIN COSTO</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #1c1a18; border: 1px solid #332f2c">
+            <span style="flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; border: 1px solid #4a443e"></span>
+            <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1">
+              <span style="font-size: 15.5px; font-weight: 700; color: #b9b0a6">Jornada de entrega en Palmira</span>
+              <span style="font-size: 13.5px; color: #8d857d">Segundo sábado de cada mes · cupo limitado</span>
+            </div>
+            <span class="mn" style="font-size: 13px; color: #8d857d">$ [COSTO]</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #1a1715; border: 1px dashed #383330; opacity: 0.6">
+            <span style="flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; border: 1px solid #3c3732"></span>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 15.5px; font-weight: 700; color: #7c746c">Envío a domicilio</span>
+              <span style="font-size: 13.5px; color: #6f6862">No disponible: la ley exige entrega presencial al titular</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: {{accent}}; color: #141312; font-size: 13px; font-weight: 600">2</span>
+          <h3 style="font-size: 19px">Abono de reserva</h3>
+        </div>
+        <div style="display: flex; gap: 11px">
+          <div style="display: flex; flex-direction: column; gap: 9px; flex-grow: 1; padding: 20px; background: #221c18; border: 1px solid {{accent}}">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="{{accent}}" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+            <span style="font-size: 14.5px; font-weight: 700">Tarjeta</span>
+            <span style="font-size: 12.5px; color: #8d857d">Crédito o débito</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 9px; flex-grow: 1; padding: 20px; background: #1c1a18; border: 1px solid #332f2c">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7c746c" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6M12 9v6"/></svg>
+            <span style="font-size: 14.5px; font-weight: 700; color: #b9b0a6">PSE</span>
+            <span style="font-size: 12.5px; color: #8d857d">Débito a cuenta</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 9px; flex-grow: 1; padding: 20px; background: #1c1a18; border: 1px solid #332f2c">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7c746c" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7h16v11H4Z"/><circle cx="12" cy="12.5" r="3"/></svg>
+            <span style="font-size: 14.5px; font-weight: 700; color: #b9b0a6">Efectivo</span>
+            <span style="font-size: 12.5px; color: #8d857d">En tienda, 48 h</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: {{accent}}; color: #141312; font-size: 13px; font-weight: 600">3</span>
+          <h3 style="font-size: 19px">Condiciones de entrega</h3>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; background: #1a1715; border-left: 3px solid #d9524a">
+          <div style="display: flex; gap: 12px">
+            <span style="flex-shrink: 0; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; background: {{accent}}; margin-top: 2px">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#141312" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            </span>
+            <span style="font-size: 14.5px; line-height: 1.5; color: #d5cec5">Entiendo que el arma se entrega <strong>solo a mí</strong>, presentando cédula y permiso originales. No se entrega a terceros ni con poder.</span>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <span style="flex-shrink: 0; width: 18px; height: 18px; border: 1px solid #4a443e; margin-top: 2px"></span>
+            <span style="font-size: 14.5px; line-height: 1.5; color: #b9b0a6">Entiendo que modificar o recargar el arma es delito, y que portarla sin permiso de porte acarrea incautación y sanción penal.</span>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <span style="flex-shrink: 0; width: 18px; height: 18px; border: 1px solid #4a443e; margin-top: 2px"></span>
+            <span style="font-size: 14.5px; line-height: 1.5; color: #b9b0a6">Acepto que el abono no se devuelve si no me presento dentro de los 15 días de la reserva.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div style="display: flex; flex-direction: column; gap: 16px; width: 380px">
+      <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+        <div style="padding: 18px 22px; border-bottom: 1px solid #2b2724; background: #1c1a18">
+          <span style="font-size: 16px; font-weight: 700">Tu reserva</span>
+        </div>
+        <div style="display: flex; gap: 16px; padding: 22px; border-bottom: 1px solid #242120">
+          <div style="flex-shrink: 0; width: 96px; padding: 10px; background: #1e1b19">
+            <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="14" y="44" width="226" height="30" rx="5"/><rect x="132" y="50" width="54" height="17" rx="3"/>
+              <rect x="14" y="74" width="94" height="13" rx="2"/><rect x="108" y="74" width="132" height="18" rx="2"/>
+              <path d="M178 92h60l-17 70h-52Z"/><path d="M126 92c-5 28 18 36 44 26" stroke-width="6"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 7px">
+            <span style="font-size: 16px; font-weight: 700">Zoraki 906</span>
+            <span style="font-size: 13.5px; color: #8d857d">9 mm P.A.K. · 14+1</span>
+            <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6; align-self: flex-start">SERIAL ·· 4471</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 13px; padding: 22px; border-bottom: 1px solid #242120">
+          <div style="display: flex; justify-content: space-between">
+            <span style="font-size: 14.5px; color: #8d857d">Valor del arma</span><span class="mn" style="font-size: 14.5px">$ [PRECIO]</span>
+          </div>
+          <div style="display: flex; justify-content: space-between">
+            <span style="font-size: 14.5px; color: #8d857d">Marcación y registro</span><span class="mn" style="font-size: 14.5px">$ [VALOR]</span>
+          </div>
+          <div style="display: flex; justify-content: space-between">
+            <span style="font-size: 14.5px; color: #8d857d">Entrega en tienda</span><span class="mn" style="font-size: 14.5px; color: #74d19a">$ 0</span>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 22px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <span style="font-size: 15px; font-weight: 600; color: #b9b0a6">Total</span><span class="mn" style="font-size: 20px; font-weight: 600">$ [TOTAL]</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; background: #221c18">
+            <span style="font-size: 15px; font-weight: 700">Pagás ahora</span><span class="mn" style="font-size: 24px; font-weight: 600; color: {{accent}}">$ [ABONO]</span>
+          </div>
+          <span style="font-size: 13px; line-height: 1.5; color: #8d857d">El saldo de $ [SALDO] se paga en tienda al momento de la entrega.</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: center; height: 58px; background: {{accent}}; color: #141312; font-size: 15.5px; font-weight: 700; letter-spacing: 0.02em">PAGAR ABONO Y RESERVAR</div>
+
+      <div style="display: flex; gap: 11px; padding: 16px 18px; background: #1c1a18">
+        <svg viewBox="0 0 24 24" width="16" height="16" style="flex-shrink: 0; margin-top: 1px" fill="none" stroke="#7c746c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
+        <p style="font-size: 12.5px; line-height: 1.55; color: #7c746c">El pago del abono no transfiere la propiedad del arma. La venta se perfecciona en el punto de entrega, tras validar de nuevo tu documentación.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#e08a2e","options":["#e08a2e","#c9a227","#2fa96b","#d9524a"],"section":"Marca"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#e08a2e' };
+  }
+}
+</script>
+</body>
+</html>

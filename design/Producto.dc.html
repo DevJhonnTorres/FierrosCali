@@ -1,0 +1,215 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141312; color: #f2efe9; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #e08a2e; text-decoration: none; }
+    a:hover { color: #f5a94f; }
+    h1, h2, h3 { font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif; font-weight: 400; margin: 0; letter-spacing: -0.02em; line-height: 1; }
+    p { margin: 0; text-wrap: pretty; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+  </style>
+</helmet>
+
+<div style="width: 1440px; background: #141312">
+
+  <div style="display: flex; align-items: center; gap: 40px; height: 78px; padding: 0 56px; border-bottom: 1px solid #262220; background: #171514">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141312" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h13v5h-4l-1 3H8l-1-3H3Z"/><path d="M12 16l-1 5h5l1-5"/></svg>
+      </div>
+      <div style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 20px">FIERROS CALI</div>
+    </div>
+    <div style="display: flex; gap: 30px; font-size: 14.5px; font-weight: 600; white-space: nowrap">
+      <a href="#" style="color: #f2efe9; padding-bottom: 3px; border-bottom: 2px solid {{accent}}">Traumáticas</a>
+      <a href="#" style="color: #b9b0a6">Munición</a>
+      <a href="#" style="color: #b9b0a6">Fundas y porte</a>
+      <a href="#" style="color: #b9b0a6">Mantenimiento</a>
+      <a href="#" style="color: #b9b0a6">Trámite del permiso</a>
+    </div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; background: #1c2a20; border: 1px solid #2c4a36; white-space: nowrap">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: #74d19a"></span>
+      <span class="mn" style="font-size: 12.5px; font-weight: 500; color: #74d19a">Permiso verificado</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 9px; padding: 22px 56px 0">
+    <a href="#" class="mn" style="font-size: 12px; color: #6f6862">INICIO</a>
+    <span class="mn" style="font-size: 12px; color: #4a443e">/</span>
+    <a href="#" class="mn" style="font-size: 12px; color: #6f6862">TRAUMÁTICAS</a>
+    <span class="mn" style="font-size: 12px; color: #4a443e">/</span>
+    <span class="mn" style="font-size: 12px; color: #9a938b">ZORAKI 906</span>
+  </div>
+
+  <div style="display: flex; gap: 48px; padding: 30px 56px 56px">
+
+    <!-- Galería -->
+    <div style="display: flex; flex-direction: column; gap: 14px; width: 700px">
+      <div style="display: flex; flex-direction: column; padding: 40px; background: #1a1715; border: 1px solid #2b2724">
+        <div style="display: flex; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px dashed #37322d">
+          <span class="mn" style="font-size: 11.5px; letter-spacing: 0.12em; color: #6f6862; text-transform: uppercase">Esquema · foto pendiente</span>
+          <span class="mn" style="font-size: 11.5px; color: #6f6862">VISTA LATERAL DERECHA</span>
+        </div>
+        <svg viewBox="0 0 260 200" width="100%" style="display: block; padding: 24px 0" fill="none" stroke="#7c746c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="14" y="44" width="226" height="30" rx="5"/>
+          <rect x="30" y="36" width="10" height="8" rx="2"/>
+          <rect x="214" y="35" width="14" height="9" rx="2"/>
+          <rect x="132" y="50" width="54" height="17" rx="3"/>
+          <path d="M198 51v16M206 51v16M214 51v16" stroke-width="2"/>
+          <path d="M10 54h6v12h-6"/>
+          <rect x="14" y="74" width="94" height="13" rx="2"/>
+          <rect x="108" y="74" width="132" height="18" rx="2"/>
+          <path d="M178 92h60l-17 70h-52Z"/>
+          <path d="M163 155h60" stroke-width="2"/>
+          <path d="M126 92c-5 28 18 36 44 26" stroke-width="4"/>
+          <path d="M140 98c-4 8-2 15 4 19" stroke-width="4"/>
+          <path d="M14 186h226M14 180v12M240 180v12" stroke="#4a443e" stroke-width="2"/>
+        </svg>
+        <div style="display: flex; justify-content: center">
+          <span class="mn" style="font-size: 11.5px; color: #6f6862">195 mm</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: center; width: 96px; height: 78px; background: #1e1b19; border: 1px solid {{accent}}">
+          <span class="mn" style="font-size: 10.5px; color: #8d857d">LATERAL</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; width: 96px; height: 78px; background: #1e1b19; border: 1px solid #2b2724">
+          <span class="mn" style="font-size: 10.5px; color: #6f6862">SUPERIOR</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; width: 96px; height: 78px; background: #1e1b19; border: 1px solid #2b2724">
+          <span class="mn" style="font-size: 10.5px; color: #6f6862">CULATA</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; width: 96px; height: 78px; background: #1e1b19; border: 1px solid #2b2724">
+          <span class="mn" style="font-size: 10.5px; color: #6f6862">SERIAL</span>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; width: 96px; height: 78px; background: #1e1b19; border: 1px solid #2b2724">
+          <span class="mn" style="font-size: 10.5px; color: #6f6862">ESTUCHE</span>
+        </div>
+      </div>
+
+      <!-- Ficha técnica -->
+      <div style="display: flex; flex-direction: column; margin-top: 22px; border: 1px solid #2b2724">
+        <div style="padding: 18px 24px; background: #1c1a18; border-bottom: 1px solid #2b2724">
+          <span style="font-size: 16px; font-weight: 700">Ficha técnica</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120">
+          <span style="font-size: 14.5px; color: #8d857d">Calibre</span><span class="mn" style="font-size: 14px">9 mm P.A.K.</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120; background: #1a1715">
+          <span style="font-size: 14.5px; color: #8d857d">Capacidad</span><span class="mn" style="font-size: 14px">14 + 1</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120">
+          <span style="font-size: 14.5px; color: #8d857d">Sistema</span><span class="mn" style="font-size: 14px">Semiautomático, doble acción</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120; background: #1a1715">
+          <span style="font-size: 14.5px; color: #8d857d">Material</span><span class="mn" style="font-size: 14px">Zamak reforzado / acero</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120">
+          <span style="font-size: 14.5px; color: #8d857d">Peso</span><span class="mn" style="font-size: 14px">660 g</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120; background: #1a1715">
+          <span style="font-size: 14.5px; color: #8d857d">Longitud total</span><span class="mn" style="font-size: 14px">195 mm</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; border-bottom: 1px solid #242120">
+          <span style="font-size: 14.5px; color: #8d857d">Acabado</span><span class="mn" style="font-size: 14px">Negro mate</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding: 15px 24px; background: #1a1715">
+          <span style="font-size: 14.5px; color: #8d857d">Incluye</span><span class="mn" style="font-size: 14px">Estuche, cargador, manual</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel de compra -->
+    <div style="display: flex; flex-direction: column; gap: 26px; flex-grow: 1">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <span class="mn" style="padding: 6px 10px; font-size: 11px; letter-spacing: 0.08em; background: #2c4a36; color: #74d19a">3 EN BODEGA CALI</span>
+          <span class="mn" style="font-size: 11.5px; color: #6f6862">SKU ZRK-906-NG</span>
+        </div>
+        <h1 style="font-size: 42px">ZORAKI 906</h1>
+        <p style="font-size: 16px; line-height: 1.55; color: #9a938b">Traumática semiautomática de 9 mm P.A.K., una de las más buscadas por su peso contenido y el cargador de 14. Llega marcada, con serial grabado y reportada al DCCA antes de la entrega.</p>
+      </div>
+
+      <div style="height: 1px; background: #262220"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="mn" style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #6f6862">Precio con permiso verificado</span>
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <span class="mn" style="font-size: 40px; font-weight: 600">$ [PRECIO]</span>
+          <span style="font-size: 14px; color: #8d857d">COP · IVA incluido</span>
+        </div>
+        <span style="font-size: 13.5px; color: #8d857d">Abono de reserva: $ [ABONO] · el saldo se paga en tienda al recibir</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="mn" style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #6f6862">Serial disponible</span>
+        <div style="display: flex; gap: 9px">
+          <span class="mn" style="padding: 12px 14px; font-size: 13px; background: #242120; border: 1px solid {{accent}}; color: #f2efe9">·· 4471</span>
+          <span class="mn" style="padding: 12px 14px; font-size: 13px; background: #1c1a18; border: 1px solid #332f2c; color: #b9b0a6">·· 4472</span>
+          <span class="mn" style="padding: 12px 14px; font-size: 13px; background: #1c1a18; border: 1px solid #332f2c; color: #b9b0a6">·· 4489</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 11px; height: 58px; background: {{accent}}; color: #141312; font-size: 15.5px; font-weight: 700; letter-spacing: 0.02em">
+          RESERVAR ESTE SERIAL
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#141312" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; height: 54px; border: 1px solid #4a443e; font-size: 15px; font-weight: 600">Escribir por WhatsApp</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 22px; background: #221c18; border-left: 3px solid {{accent}}">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3.5v5c0 5-3.4 8.7-8 10-4.6-1.3-8-5-8-10v-5Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+          <span style="font-size: 15px; font-weight: 700">Cómo se entrega</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 9px">
+          <span style="font-size: 14px; line-height: 1.5; color: #b9b0a6">Únicamente al titular del permiso, en el punto de venta, con cédula y permiso originales.</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #b9b0a6">No hay envío a domicilio ni entrega a terceros, ni con autorización firmada.</span>
+          <span style="font-size: 14px; line-height: 1.5; color: #b9b0a6">Se firma acta de entrega y se reporta el traspaso del serial.</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; border: 1px solid #2b2724">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 17px 20px; border-bottom: 1px solid #2b2724">
+          <span style="font-size: 14.5px; font-weight: 600">Munición compatible</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#7c746c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 17px 20px; border-bottom: 1px solid #2b2724">
+          <span style="font-size: 14.5px; font-weight: 600">Garantía y mantenimiento</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#7c746c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 17px 20px">
+          <span style="font-size: 14.5px; font-weight: 600">Marco legal de la tenencia</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#7c746c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 11px; padding: 16px 18px; background: #1c1a18">
+        <svg viewBox="0 0 24 24" width="17" height="17" style="flex-shrink: 0; margin-top: 1px" fill="none" stroke="#d9524a" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 15H4Z"/><path d="M12 9v4"/><path d="M12 15.5v.01"/></svg>
+        <p style="font-size: 13px; line-height: 1.55; color: #8d857d">Modificar, recargar o convertir un arma traumática es delito. Portarla sin el permiso correspondiente acarrea incautación y sanción penal.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#e08a2e","options":["#e08a2e","#c9a227","#2fa96b","#d9524a"],"section":"Marca"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#e08a2e' };
+  }
+}
+</script>
+</body>
+</html>

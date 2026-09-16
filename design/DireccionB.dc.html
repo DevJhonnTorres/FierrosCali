@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f2ed; color: #2a2724; font-family: 'Architects Daughter', 'Comic Sans MS', cursive; -webkit-font-smoothing: antialiased; }
+    a { color: #2a2724; text-decoration: none; }
+    a:hover { color: #000; }
+    p { margin: 0; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+    .bx { border: 2px solid #2a2724; background: #fff; }
+    .ph { background: repeating-linear-gradient(135deg, #ddd9d2 0 7px, #f4f2ed 7px 14px); }
+  </style>
+</helmet>
+
+<div style="display: flex; flex-direction: column; gap: 16px; width: 760px; padding: 26px; background: #f4f2ed">
+
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span class="mn" style="font-size: 11px; letter-spacing: 0.14em; color: #8a8378">DIRECCIÓN B · BOCETO</span>
+      <span style="font-size: 26px">Catálogo técnico, claro y denso</span>
+    </div>
+    <span class="mn" style="padding: 7px 11px; font-size: 11px; background: #2a2724; color: #f4f2ed">NO ELEGIDA</span>
+  </div>
+
+  <div class="bx" style="display: flex; flex-direction: column">
+    <!-- nav -->
+    <div style="display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 2px solid #2a2724">
+      <div style="width: 22px; height: 22px; background: #2a2724"></div>
+      <span style="font-size: 16px">FIERROS CALI</span>
+      <div style="display: flex; gap: 12px; margin-left: 10px">
+        <span class="mn" style="font-size: 11px; color: #6f6862">TRAUMÁTICAS</span>
+        <span class="mn" style="font-size: 11px; color: #6f6862">MUNICIÓN</span>
+        <span class="mn" style="font-size: 11px; color: #6f6862">PERMISOS</span>
+      </div>
+      <div style="flex-grow: 1"></div>
+      <div class="bx" style="padding: 6px 10px"><span class="mn" style="font-size: 11px">buscar…</span></div>
+      <div style="padding: 6px 10px; background: #d97706; color: #fff"><span class="mn" style="font-size: 11px">VERIFICAR</span></div>
+    </div>
+
+    <!-- franja: sin hero grande -->
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 2px solid #2a2724; background: #efece5">
+      <span style="font-size: 17px">24 modelos en inventario · serial marcado</span>
+      <span class="mn" style="font-size: 11px; color: #6f6862">ACTUALIZADO HOY</span>
+    </div>
+
+    <!-- tabla/rejilla densa -->
+    <div style="display: flex">
+      <div style="display: flex; flex-direction: column; gap: 10px; width: 150px; padding: 14px; border-right: 2px solid #2a2724">
+        <span class="mn" style="font-size: 10px; letter-spacing: 0.1em; color: #8a8378">FILTROS</span>
+        <div style="display: flex; flex-direction: column; gap: 7px">
+          <div class="ph" style="height: 13px"></div>
+          <div class="ph" style="height: 13px"></div>
+          <div class="ph" style="height: 13px"></div>
+          <div class="ph" style="height: 13px; width: 70%"></div>
+        </div>
+        <div style="height: 2px; background: #ddd9d2"></div>
+        <div style="display: flex; flex-direction: column; gap: 7px">
+          <div class="ph" style="height: 13px"></div>
+          <div class="ph" style="height: 13px"></div>
+          <div class="ph" style="height: 13px; width: 60%"></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; flex-grow: 1">
+        <div style="display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 84px; gap: 10px; padding: 10px 14px; border-bottom: 2px solid #2a2724; background: #efece5">
+          <span class="mn" style="font-size: 10px; color: #6f6862">FOTO</span>
+          <span class="mn" style="font-size: 10px; color: #6f6862">MODELO</span>
+          <span class="mn" style="font-size: 10px; color: #6f6862">CALIBRE</span>
+          <span class="mn" style="font-size: 10px; color: #6f6862">CAP.</span>
+          <span class="mn" style="font-size: 10px; color: #6f6862">PRECIO</span>
+          <span class="mn" style="font-size: 10px; color: #6f6862"></span>
+        </div>
+        <div style="display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 84px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #ddd9d2">
+          <div class="ph" style="height: 40px"></div>
+          <span style="font-size: 14px">Zoraki 906</span>
+          <span class="mn" style="font-size: 12px">9 P.A.K.</span>
+          <span class="mn" style="font-size: 12px">14+1</span>
+          <div class="ph" style="height: 13px"></div>
+          <div style="padding: 6px 8px; background: #d97706; text-align: center"><span class="mn" style="font-size: 10px; color: #fff">RESERVAR</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 84px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #ddd9d2">
+          <div class="ph" style="height: 40px"></div>
+          <span style="font-size: 14px">Retay Eagle X</span>
+          <span class="mn" style="font-size: 12px">9 P.A.K.</span>
+          <span class="mn" style="font-size: 12px">15+1</span>
+          <div class="ph" style="height: 13px"></div>
+          <div style="padding: 6px 8px; background: #d97706; text-align: center"><span class="mn" style="font-size: 10px; color: #fff">RESERVAR</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 84px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #ddd9d2">
+          <div class="ph" style="height: 40px"></div>
+          <span style="font-size: 14px">Ekol Viper 2.5</span>
+          <span class="mn" style="font-size: 12px">9 R.K.</span>
+          <span class="mn" style="font-size: 12px">6</span>
+          <div class="ph" style="height: 13px"></div>
+          <div class="bx" style="padding: 6px 8px; text-align: center"><span class="mn" style="font-size: 10px">PEDIR</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 84px; gap: 10px; align-items: center; padding: 11px 14px; border-bottom: 1px solid #ddd9d2">
+          <div class="ph" style="height: 40px"></div>
+          <span style="font-size: 14px">Blow F92</span>
+          <span class="mn" style="font-size: 12px">9 P.A.K.</span>
+          <span class="mn" style="font-size: 12px">12+1</span>
+          <div class="ph" style="height: 13px"></div>
+          <div style="padding: 6px 8px; background: #d97706; text-align: center"><span class="mn" style="font-size: 10px; color: #fff">RESERVAR</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 76px repeat(4, minmax(0, 1fr)) 84px; gap: 10px; align-items: center; padding: 11px 14px">
+          <div class="ph" style="height: 40px"></div>
+          <span style="font-size: 14px">Ekol Arda</span>
+          <span class="mn" style="font-size: 12px">9 R.K.</span>
+          <span class="mn" style="font-size: 12px">6</span>
+          <div class="ph" style="height: 13px"></div>
+          <div style="padding: 6px 8px; background: #d97706; text-align: center"><span class="mn" style="font-size: 10px; color: #fff">RESERVAR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 14px">
+    <div class="bx" style="display: flex; flex-direction: column; gap: 7px; flex-grow: 1; padding: 14px; border-left: 5px solid #16a34a">
+      <span class="mn" style="font-size: 10px; letter-spacing: 0.1em; color: #6f6862">A FAVOR</span>
+      <p style="font-size: 14px; line-height: 1.5">Comparar modelos es inmediato. Al que ya sabe qué quiere le sirve más una tabla que una vitrina. Fácil de mantener con muchas referencias.</p>
+    </div>
+    <div class="bx" style="display: flex; flex-direction: column; gap: 7px; flex-grow: 1; padding: 14px; border-left: 5px solid #dc2626">
+      <span class="mn" style="font-size: 10px; letter-spacing: 0.1em; color: #6f6862">EN CONTRA</span>
+      <p style="font-size: 14px; line-height: 1.5">Se siente ferretería, no marca. Al comprador nuevo, que llega con dudas legales, no le transmite respaldo ni lo guía.</p>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview":{"width":760,"height":900}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>
