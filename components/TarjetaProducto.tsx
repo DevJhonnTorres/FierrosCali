@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Producto } from "@/lib/products";
 import { precio } from "@/lib/site";
 import { usePermiso } from "./PermisoProvider";
-import { Schematic } from "./Schematic";
+import { FotoProducto } from "./FotoProducto";
 import { Chip } from "./ui";
 import { IconCandado } from "./Icons";
 
@@ -34,8 +34,10 @@ export function TarjetaProducto({ producto, detalle = false }: { producto: Produ
         >
           {etiqueta.texto(producto)}
         </span>
-        <Schematic
-          variante={producto.tipo === "revolver" ? "revolver" : "pistola"}
+        <FotoProducto
+          imagenes={producto.imagenes}
+          tipo={producto.tipo}
+          alt={producto.nombre}
           className={`w-full text-dim-2 transition-colors group-hover:text-muted-3 ${agotado ? "opacity-50" : ""}`}
         />
       </div>

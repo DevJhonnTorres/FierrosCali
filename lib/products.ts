@@ -23,6 +23,8 @@ export type Producto = {
   precio: number | null;
   abono: number | null;
   seriales: string[];
+  /** URLs de las fotos subidas desde el panel. Vacío mientras no haya ninguna. */
+  imagenes: string[];
 };
 
 export const TIPOS: { id: Tipo; label: string }[] = [
@@ -31,7 +33,11 @@ export const TIPOS: { id: Tipo; label: string }[] = [
   { id: "subfusil", label: "Subfusil de salva" },
 ];
 
-export const productos: Producto[] = [
+/**
+ * Catálogo de arranque. Es lo que ve el sitio mientras el panel no haya
+ * guardado nada todavía. No se edita a mano: se edita desde /admin.
+ */
+export const productosSemilla: Producto[] = [
   {
     slug: "zoraki-906",
     nombre: "Zoraki 906",
@@ -54,6 +60,7 @@ export const productos: Producto[] = [
     precio: null,
     abono: null,
     seriales: ["·· 4471", "·· 4472", "·· 4489"],
+    imagenes: [],
   },
   {
     slug: "retay-eagle-x",
@@ -77,6 +84,7 @@ export const productos: Producto[] = [
     precio: null,
     abono: null,
     seriales: ["·· 7712", "·· 7718", "·· 7740"],
+    imagenes: [],
   },
   {
     slug: "ekol-viper-25",
@@ -100,6 +108,7 @@ export const productos: Producto[] = [
     precio: null,
     abono: null,
     seriales: [],
+    imagenes: [],
   },
   {
     slug: "blow-f92",
@@ -123,6 +132,7 @@ export const productos: Producto[] = [
     precio: null,
     abono: null,
     seriales: ["·· 2210", "·· 2214"],
+    imagenes: [],
   },
   {
     slug: "zoraki-925",
@@ -146,6 +156,7 @@ export const productos: Producto[] = [
     precio: null,
     abono: null,
     seriales: [],
+    imagenes: [],
   },
   {
     slug: "ekol-arda",
@@ -169,20 +180,6 @@ export const productos: Producto[] = [
     precio: null,
     abono: null,
     seriales: ["·· 9901", "·· 9903", "·· 9915"],
+    imagenes: [],
   },
 ];
-
-export const CALIBRES = [...new Set(productos.map((p) => p.calibre))];
-export const MARCAS = [...new Set(productos.map((p) => p.marca))];
-
-export function getProducto(slug: string) {
-  return productos.find((p) => p.slug === slug);
-}
-
-export function contarPorTipo(tipo: Tipo) {
-  return productos.filter((p) => p.tipo === tipo).length;
-}
-
-export function contarPorMarca(marca: string) {
-  return productos.filter((p) => p.marca === marca).length;
-}

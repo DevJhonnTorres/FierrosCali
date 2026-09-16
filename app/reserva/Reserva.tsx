@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { getProducto, productos } from "@/lib/products";
+import type { Producto } from "@/lib/products";
 import { pendiente, precio, site } from "@/lib/site";
 import { usePermiso } from "@/components/PermisoProvider";
-import { Schematic } from "@/components/Schematic";
+import { FotoProducto } from "@/components/FotoProducto";
 import { Boton, Chip } from "@/components/ui";
 import {
   IconBanco,
@@ -47,16 +47,29 @@ function Seccion({ n, titulo, children }: { n: number; titulo: string; children:
   );
 }
 
-export function Reserva() {
+export function Reserva({ productos }: { productos: Producto[] }) {
   const params = useSearchParams();
   const { estado } = usePermiso();
   const [entrega, setEntrega] = useState<Entrega>("tienda");
   const [pago, setPago] = useState<Pago>("tarjeta");
   const [acepta, setAcepta] = useState<boolean[]>([false, false, false]);
 
-  const producto = getProducto(params.get("modelo") ?? "") ?? productos[0];
-  const serial = params.get("serial") ?? producto.seriales[0] ?? "";
+  const pedido = params.get("modelo");
+  const producto = productos.find((p) => p.slug === pedido) ?? productos[0];
+  const serial = params.get("serial") ?? producto?.seriales[0] ?? "";
   const todas = acepta.every(Boolean);
+
+  if (!producto) {
+    return (
+      <div className="mx-auto flex max-w-[620px] flex-col gap-6 py-16">
+        <h1 className="text-[30px] sm:text-[38px]">NO HAY NADA QUE RESERVAR</h1>
+        <p className="text-[16px] leading-[1.6] text-muted-2">El catálogo está vacío por ahora. Escribinos y te decimos qué podemos conseguir.</p>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Boton href="/contacto">ESCRIBINOS</Boton>
+        </div>
+      </div>
+    );
+  }
 
   if (estado !== "verificado") {
     return (
@@ -222,9 +235,12 @@ export function Reserva() {
 
             <div className="flex gap-4 border-b border-chip p-[22px]">
               <span className="w-24 shrink-0 bg-surface-3 p-2.5">
-                <Schematic
-                  variante={producto.tipo === "revolver" ? "revolver" : "pistola"}
+                <FotoProducto
+                  imagenes={producto.imagenes}
+                  tipo={producto.tipo}
+                  alt={producto.nombre}
                   strokeWidth={5}
+                  sizes="96px"
                   className="w-full text-dim-2"
                 />
               </span>

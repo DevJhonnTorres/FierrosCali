@@ -35,6 +35,49 @@ npx tsc --noEmit   # tipos
 | `/contacto`, `/entrega` | Contacto y puntos de entrega |
 | `/legal/[slug]` | Documentos legales (texto pendiente de abogado) |
 
+## Panel de administración
+
+En `/admin` se gestiona el catálogo: agregar y eliminar modelos, llenar la ficha
+técnica y subir las fotos. Lo que se guarda ahí aparece en la tienda de inmediato.
+
+### Las dos variables de entorno
+
+| Variable | Para qué | Cómo se obtiene |
+| --- | --- | --- |
+| `ADMIN_PASSWORD` | Contraseña del panel | La elegís vos. Sin ella el panel queda **cerrado**, no abierto. |
+| `BLOB_READ_WRITE_TOKEN` | Guardar catálogo y fotos | Vercel la inyecta sola al crear un store de Blob y enlazarlo al proyecto. |
+
+En Vercel: Storage → Create Database → Blob → conectarlo a este proyecto. El token
+queda puesto sin que haya que copiarlo a mano. `ADMIN_PASSWORD` se agrega en
+Settings → Environment Variables.
+
+### Cómo se comporta si falta alguna
+
+- **Sin `ADMIN_PASSWORD`**: todo `/admin` responde "Panel deshabilitado" y la ruta de
+  subida devuelve 503. La tienda sigue funcionando normal. Es intencional: la ausencia
+  de contraseña cierra el panel, nunca lo deja sin llave.
+- **Sin `BLOB_READ_WRITE_TOKEN`**: el panel avisa arriba, las fotos no se pueden subir
+  y los cambios se guardan en disco local, que en Vercel no sobrevive al siguiente
+  despliegue. Sirve para desarrollo, no para producción.
+
+### Dónde viven los datos
+
+El catálogo es un único JSON en Blob (`catalogo/productos.json`) y cada foto es otro
+blob. Mientras no se haya guardado nada, la tienda muestra el catálogo semilla de
+`lib/products.ts`. Al eliminar un modelo o quitarle una foto, el archivo correspondiente
+se borra del almacenamiento.
+
+Las fotos se suben desde el navegador directamente al almacenamiento, con un permiso
+temporal que emite `/api/admin/subir` solo si hay sesión abierta. No pasan por la
+función serverless, que tiene un tope de tamaño muy por debajo del de una foto normal.
+
+### Seguridad
+
+La sesión es una cookie `httpOnly` firmada con HMAC, derivada de `ADMIN_PASSWORD`:
+cambiar la contraseña invalida las sesiones abiertas. Cada Server Action verifica la
+sesión por su cuenta, porque una acción es alcanzable por POST directo aunque la
+interfaz no la muestre.
+
 ## Datos pendientes
 
 Todo lo que aparece **entre corchetes** en la interfaz es un dato del negocio que falta.

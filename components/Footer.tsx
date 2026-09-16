@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { pendiente, site } from "@/lib/site";
 import { usePermiso } from "./PermisoProvider";
 import { IconMarca } from "./Icons";
@@ -62,6 +63,7 @@ function SwitchDemo() {
 }
 
 export function Footer() {
+  if (usePathname().startsWith("/admin")) return null;
   return (
     <footer className="mt-auto bg-nav">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 pb-10 pt-12 lg:flex-row lg:gap-[72px] lg:px-14 lg:pt-14">
