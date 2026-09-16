@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { adminHabilitado, haySesion } from "@/lib/admin-auth";
-import { puedeEscribir, repoDescripcion } from "@/lib/almacen-datos";
+import { estadoAlmacen } from "@/lib/almacen-datos";
 import { IconAlerta, IconMarca } from "@/components/Icons";
 import { salir } from "./acciones";
+import { AvisoAlmacen } from "./EstadoAlmacen";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Panel", robots: { index: false, follow: false } };
@@ -60,17 +61,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </header>
 
-      {sesion && !puedeEscribir() && (
-        <div className="border-b border-warn-bg bg-warn-bg/25">
-          <div className="mx-auto flex max-w-[1200px] items-start gap-3 px-4 py-3 lg:px-8">
-            <IconAlerta className="mt-0.5 shrink-0 text-warn" size={16} />
-            <p className="text-[13.5px] leading-[1.5] text-warn">
-              Falta <span className="font-mono">FC_GITHUB_TOKEN</span>. Sin ese permiso el panel no
-              puede escribir en {repoDescripcion()}, así que no se puede guardar nada todavía.
-            </p>
-          </div>
-        </div>
-      )}
+      {sesion && <AvisoAlmacen estado={await estadoAlmacen()} />}
 
       <main className="flex-1">{children}</main>
     </div>

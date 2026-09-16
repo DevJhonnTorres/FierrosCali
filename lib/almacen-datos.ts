@@ -40,12 +40,45 @@ export async function leerCatalogoVivo(): Promise<Producto[] | null> {
     }
   }
   if (!repoConfigurado()) return null;
-  const crudo = await leerArchivo(RUTA_CATALOGO);
-  if (!crudo) return null;
   try {
-    return JSON.parse(crudo);
+    const crudo = await leerArchivo(RUTA_CATALOGO);
+    return crudo ? JSON.parse(crudo) : null;
   } catch {
+    // Un token vencido o sin permiso no debe tumbar el panel: se cae al
+    // catálogo del despliegue y el aviso de arriba explica qué pasa.
     return null;
+  }
+}
+
+export type EstadoAlmacen = {
+  modo: "repo" | "local" | "sin-configurar";
+  repo: string;
+  tokenDefinido: boolean;
+  /** Resultado de una lectura real contra GitHub, para no adivinar. */
+  prueba: { ok: true } | { ok: false; detalle: string } | null;
+};
+
+/**
+ * Comprueba de verdad si el panel puede escribir: no basta con que la variable
+ * exista, el token tiene que tener permiso sobre este repositorio.
+ */
+export async function estadoAlmacen(): Promise<EstadoAlmacen> {
+  const repo = repoDescripcion();
+  const tokenDefinido = repoConfigurado();
+
+  if (enLocal()) return { modo: "local", repo, tokenDefinido, prueba: null };
+  if (!tokenDefinido) return { modo: "sin-configurar", repo, tokenDefinido, prueba: null };
+
+  try {
+    await leerArchivo(RUTA_CATALOGO);
+    return { modo: "repo", repo, tokenDefinido, prueba: { ok: true } };
+  } catch (e) {
+    return {
+      modo: "repo",
+      repo,
+      tokenDefinido,
+      prueba: { ok: false, detalle: e instanceof Error ? e.message : "Error desconocido" },
+    };
   }
 }
 

@@ -48,7 +48,7 @@ async function gh<T>(ruta: string, init?: RequestInit): Promise<T> {
     // El token es el fallo más probable, así que se nombra explícitamente.
     if (res.status === 401 || res.status === 403) {
       throw new Error(
-        `GitHub rechazó la escritura (${res.status}). Revisá que FC_GITHUB_TOKEN tenga permiso de Contents: read and write sobre el repositorio.`,
+        `GitHub rechazó la petición (${res.status}). Revisá que FC_GITHUB_TOKEN sea un token válido con permiso Contents: read and write sobre este repositorio.`,
       );
     }
     throw new Error(`GitHub respondió ${res.status}: ${cuerpo.slice(0, 300)}`);

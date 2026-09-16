@@ -100,7 +100,10 @@ export async function guardarProducto(
 ): Promise<EstadoFormulario> {
   await exigirAdmin();
   if (!puedeEscribir()) {
-    return { error: "Falta FC_GITHUB_TOKEN. Sin ese permiso no se puede escribir en el repositorio." };
+    return {
+      error:
+        "No está definida FC_GITHUB_TOKEN. Si ya la agregaste en Vercel, falta volver a desplegar: las variables de entorno solo entran en vigor en un despliegue nuevo.",
+    };
   }
 
   const nombre = campo(formData, "nombre");
