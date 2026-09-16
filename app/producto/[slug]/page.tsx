@@ -10,7 +10,7 @@ export function generateStaticParams() {
   return productos.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/producto/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProducto(slug);
   if (!p) return { title: "Modelo no encontrado" };
@@ -21,7 +21,7 @@ const VISTAS = ["LATERAL", "SUPERIOR", "CULATA", "SERIAL", "ESTUCHE"];
 
 const ACORDEON = ["Munición compatible", "Garantía y mantenimiento", "Marco legal de la tenencia"];
 
-export default async function ProductoPage({ params }: PageProps<"/producto/[slug]">) {
+export default async function ProductoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const producto = getProducto(slug);
   if (!producto) notFound();
