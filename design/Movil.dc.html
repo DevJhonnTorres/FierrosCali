@@ -1,0 +1,131 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141312; color: #f2efe9; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #e08a2e; text-decoration: none; }
+    a:hover { color: #f5a94f; }
+    h1, h2 { font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif; font-weight: 400; margin: 0; letter-spacing: -0.02em; line-height: 1 }
+    p { margin: 0; text-wrap: pretty; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+  </style>
+</helmet>
+
+<div style="width: 390px; background: #141312">
+
+  <div style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 34px; background: #201c18; border-bottom: 1px solid #332f2c">
+    <span class="mn" style="font-size: 10.5px; letter-spacing: 0.06em; color: #b9b0a6; text-transform: uppercase">Venta regulada · exige permiso vigente</span>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 16px; border-bottom: 1px solid #262220; background: #171514">
+    <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -10px">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f2efe9" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </div>
+    <div style="display: flex; align-items: center; gap: 9px">
+      <div style="width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#141312" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h13v5h-4l-1 3H8l-1-3H3Z"/><path d="M12 16l-1 5h5l1-5"/></svg>
+      </div>
+      <span style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 15px">FIERROS CALI</span>
+    </div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e6ded4" stroke-width="1.9" stroke-linejoin="round"><path d="M5 7h14l-1.2 12H6.2Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 20px; padding: 30px 20px 32px; background: radial-gradient(400px 300px at 70% 20%, #241f1a 0%, #141312 70%); border-bottom: 1px solid #262220">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="width: 30px; height: 3px; background: {{accent}}"></span>
+      <span class="mn" style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: {{accent}}">Cali · Valle</span>
+    </div>
+    <h1 style="font-size: 42px">DEFENSA<br>PERSONAL,<br>HECHA LEGAL.</h1>
+    <p style="font-size: 15.5px; line-height: 1.55; color: #b9b0a6">Traumáticas marcadas y registradas, solo para titulares con permiso vigente del DCCA.</p>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; background: {{accent}}; color: #141312; font-size: 15px; font-weight: 700">
+        VER CATÁLOGO
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#141312" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; height: 50px; border: 1px solid #4a443e; font-size: 14.5px; font-weight: 600">¿Cómo saco mi permiso?</div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 11px; padding: 16px 20px; background: #221c18; border-bottom: 1px solid #262220">
+    <span style="flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #d9524a"></span>
+    <span style="flex-grow: 1; font-size: 13.5px; color: #d5cec5">Verificá tu permiso para ver precios</span>
+    <span class="mn" style="font-size: 12px; font-weight: 600; color: {{accent}}">EMPEZAR</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 16px; padding: 28px 20px 34px">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <h2 style="font-size: 24px">EN INVENTARIO</h2>
+      <span style="flex-grow: 1; height: 1px; background: #2b2724"></span>
+      <a href="#" style="font-size: 13.5px; font-weight: 600">Ver 24</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+      <div style="position: relative; padding: 22px 18px 10px; background: #1e1b19">
+        <span class="mn" style="position: absolute; top: 12px; right: 12px; padding: 4px 8px; font-size: 10px; letter-spacing: 0.08em; background: #2c4a36; color: #74d19a">DISPONIBLE</span>
+        <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="14" y="44" width="226" height="30" rx="5"/><rect x="30" y="36" width="10" height="8" rx="2"/><rect x="214" y="35" width="14" height="9" rx="2"/>
+          <rect x="132" y="50" width="54" height="17" rx="3"/><path d="M10 54h6v12h-6"/>
+          <rect x="14" y="74" width="94" height="13" rx="2"/><rect x="108" y="74" width="132" height="18" rx="2"/>
+          <path d="M178 92h60l-17 70h-52Z"/><path d="M126 92c-5 28 18 36 44 26" stroke-width="4"/>
+        </svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-top: 1px solid #2b2724">
+        <span style="font-size: 17px; font-weight: 700">Zoraki 906</span>
+        <div style="display: flex; gap: 6px">
+          <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm P.A.K.</span>
+          <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">14+1</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 9px; padding: 12px 13px; background: #242120; border: 1px dashed #433d37">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#9a938b" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+          <span style="font-size: 13px; color: #9a938b">Precio con permiso verificado</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+      <div style="position: relative; padding: 22px 18px 10px; background: #1e1b19">
+        <span class="mn" style="position: absolute; top: 12px; right: 12px; padding: 4px 8px; font-size: 10px; letter-spacing: 0.08em; background: #4a3420; color: #e0a45e">SOBRE PEDIDO</span>
+        <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <circle cx="112" cy="84" r="26"/><path d="M112 58v52M86 84h52"/>
+          <rect x="30" y="70" width="82" height="16" rx="3"/><path d="M24 72h6v12h-6"/>
+          <path d="M138 74h44v18h-44Z"/><path d="M150 92h42l-12 62h-38Z"/>
+          <path d="M132 92c-4 24 14 30 34 22" stroke-width="4"/>
+        </svg>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px; padding: 18px; border-top: 1px solid #2b2724">
+        <span style="font-size: 17px; font-weight: 700">Ekol Viper 2.5</span>
+        <div style="display: flex; gap: 6px">
+          <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm R.K.</span>
+          <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">6 tiros</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 9px; padding: 12px 13px; background: #242120; border: 1px dashed #433d37">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#9a938b" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>
+          <span style="font-size: 13px; color: #9a938b">Precio con permiso verificado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#e08a2e","options":["#e08a2e","#c9a227","#2fa96b","#d9524a"],"section":"Marca"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#e08a2e' };
+  }
+}
+</script>
+</body>
+</html>

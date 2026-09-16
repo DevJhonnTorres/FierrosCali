@@ -1,0 +1,314 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #141312; color: #f2efe9; font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #e08a2e; text-decoration: none; }
+    a:hover { color: #f5a94f; }
+    h1, h2, h3 { font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif; font-weight: 400; margin: 0; letter-spacing: -0.02em; line-height: 1; }
+    p { margin: 0; text-wrap: pretty; }
+    .mn { font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; }
+  </style>
+</helmet>
+
+<div style="width: 1440px; background: #141312">
+
+  <div style="display: flex; align-items: center; gap: 40px; height: 78px; padding: 0 56px; border-bottom: 1px solid #262220; background: #171514">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <div style="width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141312" stroke-width="2.4" stroke-linejoin="round"><path d="M3 8h13v5h-4l-1 3H8l-1-3H3Z"/><path d="M12 16l-1 5h5l1-5"/></svg>
+      </div>
+      <div style="font-family: 'Archivo Black', 'Arial Black', sans-serif; font-size: 20px">FIERROS CALI</div>
+    </div>
+    <div style="display: flex; gap: 30px; font-size: 14.5px; font-weight: 600; white-space: nowrap">
+      <a href="#" style="color: #f2efe9; padding-bottom: 3px; border-bottom: 2px solid {{accent}}">Traumáticas</a>
+      <a href="#" style="color: #b9b0a6">Munición</a>
+      <a href="#" style="color: #b9b0a6">Fundas y porte</a>
+      <a href="#" style="color: #b9b0a6">Mantenimiento</a>
+      <a href="#" style="color: #b9b0a6">Trámite del permiso</a>
+    </div>
+    <div style="flex-grow: 1"></div>
+    <div style="display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; background: #1c2a20; border: 1px solid #2c4a36; white-space: nowrap">
+      <span style="width: 7px; height: 7px; border-radius: 50%; background: #74d19a"></span>
+      <span class="mn" style="font-size: 12.5px; font-weight: 500; color: #74d19a">Permiso verificado</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid #332f2c; background: #1c1a18">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#e6ded4" stroke-width="1.9" stroke-linejoin="round"><path d="M5 7h14l-1.2 12H6.2Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    </div>
+  </div>
+
+  <!-- Encabezado -->
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 40px 56px 32px; border-bottom: 1px solid #262220">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 9px">
+        <a href="#" class="mn" style="font-size: 12px; color: #6f6862">INICIO</a>
+        <span class="mn" style="font-size: 12px; color: #4a443e">/</span>
+        <span class="mn" style="font-size: 12px; color: #9a938b">TRAUMÁTICAS</span>
+      </div>
+      <h1 style="font-size: 46px">ARMAS TRAUMÁTICAS</h1>
+      <p style="font-size: 15px; color: #8d857d">24 modelos · todos con serial marcado y reportado al DCCA</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span class="mn" style="font-size: 12px; letter-spacing: 0.1em; color: #6f6862; text-transform: uppercase">Ordenar por</span>
+      <div style="display: flex; align-items: center; gap: 30px; height: 46px; padding: 0 16px; border: 1px solid #332f2c; background: #1c1a18">
+        <span style="font-size: 14.5px; font-weight: 600">Más recientes</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#7c746c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 40px; padding: 36px 56px 64px">
+
+    <!-- Filtros -->
+    <div style="display: flex; flex-direction: column; gap: 30px; width: 264px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Tipo</span>
+        <div style="display: flex; flex-direction: column; gap: 11px">
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; background: {{accent}}">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#141312" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            </span>
+            <span style="font-size: 14.5px; font-weight: 500">Semiautomática</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">17</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Revólver</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">5</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Subfusil de salva</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">2</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 1px; background: #262220"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Calibre</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span class="mn" style="padding: 9px 12px; font-size: 12.5px; background: {{accent}}; color: #141312; font-weight: 600">9 mm P.A.K.</span>
+          <span class="mn" style="padding: 9px 12px; font-size: 12.5px; background: #1c1a18; border: 1px solid #332f2c; color: #b9b0a6">9 mm R.K.</span>
+          <span class="mn" style="padding: 9px 12px; font-size: 12.5px; background: #1c1a18; border: 1px solid #332f2c; color: #b9b0a6">8 mm</span>
+          <span class="mn" style="padding: 9px 12px; font-size: 12.5px; background: #1c1a18; border: 1px solid #332f2c; color: #b9b0a6">.380</span>
+        </div>
+      </div>
+
+      <div style="height: 1px; background: #262220"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Marca</span>
+        <div style="display: flex; flex-direction: column; gap: 11px">
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Zoraki</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">8</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Retay</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">6</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Ekol</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">6</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Blow</span>
+            <span class="mn" style="margin-left: auto; font-size: 12.5px; color: #6f6862">4</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="height: 1px; background: #262220"></div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <span class="mn" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6862">Disponibilidad</span>
+        <div style="display: flex; flex-direction: column; gap: 11px">
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">En bodega Cali</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px">
+            <span style="width: 17px; height: 17px; border: 1px solid #4a443e"></span>
+            <span style="font-size: 14.5px; font-weight: 500; color: #b9b0a6">Sobre pedido</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #1c1a18; border-left: 3px solid {{accent}}">
+        <span style="font-size: 14.5px; font-weight: 700">Tu permiso vence pronto</span>
+        <p style="font-size: 13.5px; line-height: 1.5; color: #8d857d">Vigente hasta [FECHA]. Renuévalo antes para que no se te caiga la reserva.</p>
+      </div>
+    </div>
+
+    <!-- Rejilla -->
+    <div style="display: flex; flex-direction: column; gap: 22px; flex-grow: 1">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 15px 20px; background: #1c2a20; border: 1px solid #2c4a36">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#74d19a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/></svg>
+        <span style="font-size: 14px; color: #a5d9bb">Permiso verificado el [FECHA]. Ya ves precios, existencias y seriales disponibles.</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+        <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+          <div style="position: relative; padding: 26px 22px 14px; background: #1e1b19">
+            <span class="mn" style="position: absolute; top: 14px; right: 14px; padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.08em; background: #2c4a36; color: #74d19a">3 EN BODEGA</span>
+            <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="14" y="44" width="226" height="30" rx="5"/><rect x="30" y="36" width="10" height="8" rx="2"/><rect x="214" y="35" width="14" height="9" rx="2"/>
+              <rect x="132" y="50" width="54" height="17" rx="3"/><path d="M10 54h6v12h-6"/>
+              <rect x="14" y="74" width="94" height="13" rx="2"/><rect x="108" y="74" width="132" height="18" rx="2"/>
+              <path d="M178 92h60l-17 70h-52Z"/><path d="M126 92c-5 28 18 36 44 26" stroke-width="4"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; border-top: 1px solid #2b2724">
+            <span style="font-size: 17.5px; font-weight: 700">Zoraki 906</span>
+            <div style="display: flex; gap: 6px">
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm P.A.K.</span>
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">14+1</span>
+            </div>
+            <span class="mn" style="font-size: 23px; font-weight: 600; color: #f2efe9">$ [PRECIO]</span>
+            <div style="display: flex; align-items: center; justify-content: center; height: 46px; background: {{accent}}; color: #141312; font-size: 14px; font-weight: 700">RESERVAR SERIAL</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+          <div style="position: relative; padding: 26px 22px 14px; background: #1e1b19">
+            <span class="mn" style="position: absolute; top: 14px; right: 14px; padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.08em; background: #2c4a36; color: #74d19a">5 EN BODEGA</span>
+            <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="20" y="46" width="214" height="28" rx="4"/><rect x="206" y="37" width="14" height="9" rx="2"/>
+              <rect x="126" y="52" width="50" height="16" rx="3"/><path d="M14 56h6v12h-6"/>
+              <rect x="20" y="74" width="92" height="12" rx="2"/><rect x="112" y="74" width="122" height="17" rx="2"/>
+              <path d="M172 91h58l-15 66h-50Z"/><path d="M122 91c-5 26 17 34 42 25" stroke-width="4"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; border-top: 1px solid #2b2724">
+            <span style="font-size: 17.5px; font-weight: 700">Retay Eagle X</span>
+            <div style="display: flex; gap: 6px">
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm P.A.K.</span>
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">15+1</span>
+            </div>
+            <span class="mn" style="font-size: 23px; font-weight: 600; color: #f2efe9">$ [PRECIO]</span>
+            <div style="display: flex; align-items: center; justify-content: center; height: 46px; background: {{accent}}; color: #141312; font-size: 14px; font-weight: 700">RESERVAR SERIAL</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+          <div style="position: relative; padding: 26px 22px 14px; background: #1e1b19">
+            <span class="mn" style="position: absolute; top: 14px; right: 14px; padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.08em; background: #4a3420; color: #e0a45e">SOBRE PEDIDO</span>
+            <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <circle cx="112" cy="84" r="26"/><path d="M112 58v52M86 84h52"/>
+              <rect x="30" y="70" width="82" height="16" rx="3"/><path d="M24 72h6v12h-6"/>
+              <path d="M138 74h44v18h-44Z"/><path d="M150 92h42l-12 62h-38Z"/>
+              <path d="M132 92c-4 24 14 30 34 22" stroke-width="4"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; border-top: 1px solid #2b2724">
+            <span style="font-size: 17.5px; font-weight: 700">Ekol Viper 2.5</span>
+            <div style="display: flex; gap: 6px">
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm R.K.</span>
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">6 tiros</span>
+            </div>
+            <span class="mn" style="font-size: 23px; font-weight: 600; color: #f2efe9">$ [PRECIO]</span>
+            <div style="display: flex; align-items: center; justify-content: center; height: 46px; border: 1px solid #4a443e; color: #f2efe9; font-size: 14px; font-weight: 700">PEDIR DISPONIBILIDAD</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+          <div style="position: relative; padding: 26px 22px 14px; background: #1e1b19">
+            <span class="mn" style="position: absolute; top: 14px; right: 14px; padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.08em; background: #2c4a36; color: #74d19a">2 EN BODEGA</span>
+            <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="16" y="48" width="220" height="26" rx="4"/><rect x="208" y="40" width="14" height="8" rx="2"/>
+              <rect x="128" y="53" width="52" height="15" rx="3"/><path d="M12 56h5v11h-5"/>
+              <rect x="16" y="74" width="98" height="12" rx="2"/><rect x="114" y="74" width="122" height="17" rx="2"/>
+              <path d="M176 91h56l-14 64h-49Z"/><path d="M124 91c-5 26 17 33 42 24" stroke-width="4"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; border-top: 1px solid #2b2724">
+            <span style="font-size: 17.5px; font-weight: 700">Blow F92</span>
+            <div style="display: flex; gap: 6px">
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm P.A.K.</span>
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">12+1</span>
+            </div>
+            <span class="mn" style="font-size: 23px; font-weight: 600; color: #f2efe9">$ [PRECIO]</span>
+            <div style="display: flex; align-items: center; justify-content: center; height: 46px; background: {{accent}}; color: #141312; font-size: 14px; font-weight: 700">RESERVAR SERIAL</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+          <div style="position: relative; padding: 26px 22px 14px; background: #1e1b19">
+            <span class="mn" style="position: absolute; top: 14px; right: 14px; padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.08em; background: #4a2220; color: #e08279">AGOTADO</span>
+            <svg viewBox="0 0 260 170" width="100%" style="display: block; opacity: 0.5" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <rect x="18" y="45" width="218" height="29" rx="5"/><rect x="210" y="36" width="14" height="9" rx="2"/>
+              <rect x="130" y="51" width="52" height="16" rx="3"/><path d="M13 55h5v12h-5"/>
+              <rect x="18" y="74" width="96" height="13" rx="2"/><rect x="114" y="74" width="122" height="18" rx="2"/>
+              <path d="M176 92h58l-16 68h-50Z"/><path d="M124 92c-5 27 17 35 42 25" stroke-width="4"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; border-top: 1px solid #2b2724">
+            <span style="font-size: 17.5px; font-weight: 700; color: #8d857d">Zoraki 925</span>
+            <div style="display: flex; gap: 6px">
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #7c746c">9 mm P.A.K.</span>
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #7c746c">14+1</span>
+            </div>
+            <span class="mn" style="font-size: 23px; font-weight: 600; color: #6f6862">$ [PRECIO]</span>
+            <div style="display: flex; align-items: center; justify-content: center; height: 46px; border: 1px solid #332f2c; color: #7c746c; font-size: 14px; font-weight: 700">AVISARME CUANDO ENTRE</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; background: #1a1715; border: 1px solid #2b2724">
+          <div style="position: relative; padding: 26px 22px 14px; background: #1e1b19">
+            <span class="mn" style="position: absolute; top: 14px; right: 14px; padding: 5px 9px; font-size: 10.5px; letter-spacing: 0.08em; background: #2c4a36; color: #74d19a">7 EN BODEGA</span>
+            <svg viewBox="0 0 260 170" width="100%" style="display: block" fill="none" stroke="#6f6862" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <circle cx="108" cy="84" r="24"/><path d="M108 60v48M84 84h48"/>
+              <rect x="34" y="71" width="74" height="15" rx="3"/><path d="M28 73h6v11h-6"/>
+              <path d="M132 74h42v17h-42Z"/><path d="M144 91h40l-11 58h-36Z"/>
+              <path d="M127 91c-4 22 13 28 32 21" stroke-width="4"/>
+            </svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; border-top: 1px solid #2b2724">
+            <span style="font-size: 17.5px; font-weight: 700">Ekol Arda</span>
+            <div style="display: flex; gap: 6px">
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">9 mm R.K.</span>
+              <span class="mn" style="padding: 5px 9px; font-size: 11px; background: #242120; color: #b9b0a6">6 tiros</span>
+            </div>
+            <span class="mn" style="font-size: 23px; font-weight: 600; color: #f2efe9">$ [PRECIO]</span>
+            <div style="display: flex; align-items: center; justify-content: center; height: 46px; background: {{accent}}; color: #141312; font-size: 14px; font-weight: 700">RESERVAR SERIAL</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: center; gap: 8px; padding-top: 14px">
+        <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 14px; background: {{accent}}; color: #141312; font-weight: 600">1</span>
+        <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 14px; border: 1px solid #332f2c; color: #b9b0a6">2</span>
+        <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 14px; border: 1px solid #332f2c; color: #b9b0a6">3</span>
+        <span class="mn" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 14px; border: 1px solid #332f2c; color: #b9b0a6">4</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#e08a2e","options":["#e08a2e","#c9a227","#2fa96b","#d9524a"],"section":"Marca"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#e08a2e' };
+  }
+}
+</script>
+</body>
+</html>
