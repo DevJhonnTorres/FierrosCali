@@ -2,16 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  CALIBRES,
-  MARCAS,
-  TIPOS,
-  contarPorMarca,
-  contarPorTipo,
-  productos,
-  type Estado,
-  type Tipo,
-} from "@/lib/products";
+import { TIPOS, type Estado, type Producto, type Tipo } from "@/lib/products";
 import { usePermiso } from "@/components/PermisoProvider";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
 import { IconCheck, IconCheckCirculo, IconChevron } from "@/components/Icons";
@@ -64,8 +55,12 @@ function Casilla({
   );
 }
 
-export function Filtros() {
+export function Filtros({ productos }: { productos: Producto[] }) {
   const { estado: permiso } = usePermiso();
+  const calibres_ = useMemo(() => [...new Set(productos.map((p) => p.calibre))].filter(Boolean), [productos]);
+  const marcas_ = useMemo(() => [...new Set(productos.map((p) => p.marca))].filter(Boolean), [productos]);
+  const contarPorTipo = (t: Tipo) => productos.filter((p) => p.tipo === t).length;
+  const contarPorMarca = (m: string) => productos.filter((p) => p.marca === m).length;
   const [tipos, setTipos] = useState<Tipo[]>([]);
   const [calibres, setCalibres] = useState<string[]>([]);
   const [marcas, setMarcas] = useState<string[]>([]);
@@ -88,7 +83,7 @@ export function Filtros() {
     if (orden === "capacidad")
       out.sort((a, b) => parseInt(b.capacidad) - parseInt(a.capacidad));
     return out;
-  }, [tipos, calibres, marcas, estados, orden]);
+  }, [productos, tipos, calibres, marcas, estados, orden]);
 
   const activos = tipos.length + calibres.length + marcas.length + estados.length;
 
@@ -114,7 +109,7 @@ export function Filtros() {
       <fieldset className="flex flex-col gap-3.5">
         <legend className="eyebrow text-[11.5px] text-dim-2">Calibre</legend>
         <div className="flex flex-wrap gap-2">
-          {CALIBRES.map((c) => {
+          {calibres_.map((c) => {
             const activo = calibres.includes(c);
             return (
               <button
@@ -140,7 +135,7 @@ export function Filtros() {
       <fieldset className="flex flex-col gap-3.5">
         <legend className="eyebrow text-[11.5px] text-dim-2">Marca</legend>
         <div className="flex flex-col gap-1">
-          {MARCAS.map((m) => (
+          {marcas_.map((m) => (
             <Casilla
               key={m}
               activa={marcas.includes(m)}

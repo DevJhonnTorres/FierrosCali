@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { productos } from "@/lib/products";
+import { getProductos } from "@/lib/catalogo";
 import { Contenedor, Migas } from "@/components/ui";
 import { Filtros } from "./Filtros";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Armas traumáticas",
@@ -9,7 +11,8 @@ export const metadata: Metadata = {
     "Catálogo de armas traumáticas con serial marcado y reportado al DCCA. Precios visibles tras verificar el permiso.",
 };
 
-export default function CatalogoPage() {
+export default async function CatalogoPage() {
+  const productos = await getProductos();
   return (
     <>
       <section className="border-b border-line">
@@ -24,7 +27,7 @@ export default function CatalogoPage() {
         </Contenedor>
       </section>
       <Contenedor>
-        <Filtros />
+        <Filtros productos={productos} />
       </Contenedor>
     </>
   );

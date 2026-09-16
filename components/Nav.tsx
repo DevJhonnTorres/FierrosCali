@@ -47,6 +47,8 @@ function Insignia() {
 }
 
 export function LegalStrip() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) return null;
   return (
     <div className="flex items-center justify-center gap-2.5 border-b border-line-3 bg-strip px-4 py-2.5 text-center">
       <IconAlerta className="hidden shrink-0 text-accent sm:block" size={14} />
@@ -60,6 +62,7 @@ export function LegalStrip() {
 export function Nav() {
   const pathname = usePathname();
   const [abierto, setAbierto] = useState(false);
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-nav/95 backdrop-blur">

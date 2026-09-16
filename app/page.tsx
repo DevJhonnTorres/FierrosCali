@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { productos } from "@/lib/products";
+import { getProductos } from "@/lib/catalogo";
 import { pendiente, site } from "@/lib/site";
 import { Schematic } from "@/components/Schematic";
 import { TarjetaProducto } from "@/components/TarjetaProducto";
@@ -37,7 +37,10 @@ const REQUISITOS = [
   "Pago de derechos ante el DCCA",
 ];
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const productos = await getProductos();
   const destacados = productos.slice(0, 3);
 
   return (

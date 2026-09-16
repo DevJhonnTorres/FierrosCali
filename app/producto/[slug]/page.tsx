@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getProducto, productos } from "@/lib/products";
-import { Schematic } from "@/components/Schematic";
+import { getProducto } from "@/lib/catalogo";
+import { FotoProducto } from "@/components/FotoProducto";
 import { Contenedor, Migas } from "@/components/ui";
 import { IconAlerta, IconChevron, IconEscudo } from "@/components/Icons";
 import { PanelCompra } from "./PanelCompra";
 
-export function generateStaticParams() {
-  return productos.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProducto(slug);
+  const p = await getProducto(slug);
   if (!p) return { title: "Modelo no encontrado" };
   return { title: p.nombre, description: p.descripcion };
 }
@@ -23,8 +22,9 @@ const ACORDEON = ["Munición compatible", "Garantía y mantenimiento", "Marco le
 
 export default async function ProductoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const producto = getProducto(slug);
+  const producto = await getProducto(slug);
   if (!producto) notFound();
+  const tieneFotos = producto.imagenes.length > 0;
 
   const ficha: [string, string][] = [
     ["Calibre", producto.calibre],
@@ -62,15 +62,19 @@ export default async function ProductoPage({ params }: { params: Promise<{ slug:
           <figure className="flex flex-col border border-line-2 bg-surface p-6 sm:p-10">
             <figcaption className="flex justify-between gap-4 border-b border-dashed border-line-4 pb-5">
               <span className="eyebrow text-[11px] text-dim-2 sm:text-[11.5px]">
-                Esquema · foto pendiente
+                {tieneFotos ? "Foto del ejemplar" : "Esquema · foto pendiente"}
               </span>
               <span className="font-mono text-[11px] text-dim-2 sm:text-[11.5px]">
                 VISTA LATERAL DERECHA
               </span>
             </figcaption>
-            <Schematic
-              variante={producto.tipo === "revolver" ? "revolver" : "pistola"}
+            <FotoProducto
+              imagenes={producto.imagenes}
+              tipo={producto.tipo}
+              alt={producto.nombre}
               cota
+              prioridad
+              sizes="(max-width: 1024px) 100vw, 620px"
               className="w-full py-6 text-dim"
             />
             <span className="text-center font-mono text-[11.5px] text-dim-2">
@@ -78,18 +82,39 @@ export default async function ProductoPage({ params }: { params: Promise<{ slug:
             </span>
           </figure>
 
-          <div className="flex gap-3 overflow-x-auto pb-1">
-            {VISTAS.map((v, i) => (
-              <span
-                key={v}
-                className={`flex h-[78px] w-24 shrink-0 items-center justify-center bg-surface-3 font-mono text-[10.5px] ${
-                  i === 0 ? "border border-accent text-muted-3" : "border border-line-2 text-dim-2"
-                }`}
-              >
-                {v}
-              </span>
-            ))}
-          </div>
+          {tieneFotos ? (
+            <div className="flex gap-3 overflow-x-auto pb-1">
+              {producto.imagenes.map((url, i) => (
+                <span
+                  key={url}
+                  className={`relative h-[78px] w-24 shrink-0 overflow-hidden bg-surface-3 ${
+                    i === 0 ? "border border-accent" : "border border-line-2"
+                  }`}
+                >
+                  <Image
+                    src={url}
+                    alt={`${producto.nombre}, foto ${i + 1}`}
+                    fill
+                    sizes="96px"
+                    className="object-contain"
+                  />
+                </span>
+              ))}
+            </div>
+          ) : (
+            <div className="flex gap-3 overflow-x-auto pb-1">
+              {VISTAS.map((v, i) => (
+                <span
+                  key={v}
+                  className={`flex h-[78px] w-24 shrink-0 items-center justify-center bg-surface-3 font-mono text-[10.5px] ${
+                    i === 0 ? "border border-accent text-muted-3" : "border border-line-2 text-dim-2"
+                  }`}
+                >
+                  {v}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="mt-5 flex flex-col border border-line-2">
             <h2 className="border-b border-line-2 bg-surface-2 px-6 py-[18px] text-[16px] font-bold">

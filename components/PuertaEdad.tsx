@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { crearAlmacen } from "@/lib/almacen";
 import { IconAlerta, IconMarca } from "./Icons";
 
@@ -11,6 +12,7 @@ const almacen = crearAlmacen<Edad>("fc.edad", (crudo) =>
 );
 
 export function PuertaEdad() {
+  const enPanel = usePathname().startsWith("/admin");
   const edad = useSyncExternalStore(
     almacen.suscribir,
     almacen.leer,
@@ -21,15 +23,15 @@ export function PuertaEdad() {
   const abierta = edad === "pendiente";
 
   useEffect(() => {
-    if (!abierta) return;
+    if (!abierta || enPanel) return;
     const previo = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previo;
     };
-  }, [abierta]);
+  }, [abierta, enPanel]);
 
-  if (!abierta) return null;
+  if (!abierta || enPanel) return null;
 
   return (
     <div
