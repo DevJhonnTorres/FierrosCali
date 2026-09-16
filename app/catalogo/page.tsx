@@ -3,16 +3,14 @@ import { getProductos } from "@/lib/catalogo";
 import { Contenedor, Migas } from "@/components/ui";
 import { Filtros } from "./Filtros";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Armas traumáticas",
   description:
     "Catálogo de armas traumáticas con serial marcado y reportado al DCCA. Precios visibles tras verificar el permiso.",
 };
 
-export default async function CatalogoPage() {
-  const productos = await getProductos();
+export default function CatalogoPage() {
+  const productos = getProductos();
   return (
     <>
       <section className="border-b border-line">

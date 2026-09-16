@@ -37,10 +37,8 @@ const REQUISITOS = [
   "Pago de derechos ante el DCCA",
 ];
 
-export const dynamic = "force-dynamic";
-
-export default async function Home() {
-  const productos = await getProductos();
+export default function Home() {
+  const productos = getProductos();
   const destacados = productos.slice(0, 3);
 
   return (

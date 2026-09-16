@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getProducto } from "@/lib/catalogo";
+import { getProducto, getProductos } from "@/lib/catalogo";
 import { FotoProducto } from "@/components/FotoProducto";
 import { Contenedor, Migas } from "@/components/ui";
 import { IconAlerta, IconChevron, IconEscudo } from "@/components/Icons";
 import { PanelCompra } from "./PanelCompra";
 
-export const dynamic = "force-dynamic";
+export function generateStaticParams() {
+  return getProductos().map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = await getProducto(slug);
+  const p = getProducto(slug);
   if (!p) return { title: "Modelo no encontrado" };
   return { title: p.nombre, description: p.descripcion };
 }
@@ -22,7 +24,7 @@ const ACORDEON = ["Munición compatible", "Garantía y mantenimiento", "Marco le
 
 export default async function ProductoPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const producto = await getProducto(slug);
+  const producto = getProducto(slug);
   if (!producto) notFound();
   const tieneFotos = producto.imagenes.length > 0;
 

@@ -1,6 +1,7 @@
 import "server-only";
-import { escribirCatalogoCrudo, leerCatalogoCrudo } from "./almacen-datos";
-import { productosSemilla, type Estado, type Producto, type Tipo } from "./products";
+import catalogoPublicado from "@/datos/productos.json";
+import { leerCatalogoVivo } from "./almacen-datos";
+import { type Estado, type Producto, type Tipo } from "./products";
 
 export type { Estado, Producto, Tipo };
 export { TIPOS } from "./products";
@@ -21,8 +22,8 @@ function numeroONulo(v: unknown): number | null {
 }
 
 /**
- * El catálogo guardado es texto que entró por un formulario, así que cada
- * producto se normaliza al leerlo. Un registro corrupto no debe tumbar la tienda.
+ * El catálogo es texto que entró por un formulario, así que cada producto se
+ * normaliza al leerlo. Un registro corrupto no debe tumbar la tienda.
  */
 function normalizar(bruto: unknown): Producto | null {
   if (!bruto || typeof bruto !== "object") return null;
@@ -60,27 +61,31 @@ function normalizar(bruto: unknown): Producto | null {
   };
 }
 
-/** Catálogo vigente. Cae a la semilla mientras el panel no haya guardado nada. */
-export async function getProductos(): Promise<Producto[]> {
-  const crudo = await leerCatalogoCrudo();
-  if (!crudo) return productosSemilla;
-  try {
-    const datos = JSON.parse(crudo);
-    if (!Array.isArray(datos)) return productosSemilla;
-    const limpios = datos.map(normalizar).filter((p): p is Producto => p !== null);
-    return limpios.length > 0 ? limpios : [];
-  } catch {
-    // JSON ilegible: mejor mostrar la semilla que dejar la tienda en blanco.
-    return productosSemilla;
-  }
+function limpiar(datos: unknown): Producto[] {
+  if (!Array.isArray(datos)) return [];
+  return datos.map(normalizar).filter((p): p is Producto => p !== null);
 }
 
-export async function guardarProductos(productos: Producto[]) {
-  await escribirCatalogoCrudo(JSON.stringify(productos, null, 2));
+/**
+ * Catálogo que ve la tienda: el archivo que venía en este despliegue.
+ * Se actualiza cuando el commit del panel termina de desplegarse.
+ */
+export function getProductos(): Producto[] {
+  return limpiar(catalogoPublicado);
 }
 
-export async function getProducto(slug: string) {
-  return (await getProductos()).find((p) => p.slug === slug);
+export function getProducto(slug: string) {
+  return getProductos().find((p) => p.slug === slug);
+}
+
+/**
+ * Catálogo que ve el panel: el del repositorio en este instante.
+ * Así, apenas se guarda, el panel ya muestra el cambio aunque el despliegue
+ * todavía esté corriendo.
+ */
+export async function getProductosDelRepo(): Promise<Producto[]> {
+  const vivo = await leerCatalogoVivo();
+  return vivo ? limpiar(vivo) : getProductos();
 }
 
 /** Convierte un nombre en un slug usable en la URL. */
@@ -102,6 +107,3 @@ export function slugLibre(base: string, productos: Producto[], exceptoSlug?: str
   while (tomados.has(`${base}-${n}`)) n += 1;
   return `${base}-${n}`;
 }
-
-export const calibresDe = (ps: Producto[]) => [...new Set(ps.map((p) => p.calibre))].filter(Boolean);
-export const marcasDe = (ps: Producto[]) => [...new Set(ps.map((p) => p.marca))].filter(Boolean);

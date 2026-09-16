@@ -1,76 +1,101 @@
 import "server-only";
+import { commitear, leerArchivo, repoConfigurado, repoDescripcion } from "./repo-github";
+import type { Producto } from "./products";
 
 /**
- * Almacenamiento del catálogo y de las fotos.
+ * El catálogo y las fotos viven en el repositorio.
  *
- * En producción usa Vercel Blob, que es lo único persistente en un entorno
- * serverless. En local, si no hay token, cae a una carpeta en disco para
- * poder trabajar sin depender de la nube.
+ * Guardar desde el panel hace un commit; ese commit dispara el redeploy en
+ * Vercel y el sitio publicado se actualiza. Los datos quedan versionados y en
+ * manos del dueño, a cambio de que publicar tarde lo que tarde el build.
  */
 
-const CLAVE_CATALOGO = "catalogo/productos.json";
+export const RUTA_CATALOGO = "datos/productos.json";
+/** Carpeta pública: lo que se escribe acá se sirve como archivo estático. */
+export const CARPETA_FOTOS = "public/productos";
 
-export function blobConfigurado() {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+export { repoConfigurado, repoDescripcion };
+
+/**
+ * Escribir en el checkout local es solo para desarrollo, y hay que pedirlo
+ * explícitamente. Así, en producción sin token, el panel avisa y no finge
+ * haber guardado en un disco que el próximo despliegue borra.
+ */
+function enLocal() {
+  return process.env.FC_ALMACEN === "local";
 }
 
-/** Carpeta de respaldo para desarrollo local. Nunca se usa en Vercel. */
-function rutaLocal() {
-  return process.env.FC_DATOS_DIR ?? ".datos";
+export function puedeEscribir() {
+  return enLocal() || repoConfigurado();
 }
 
-async function leerLocal(): Promise<string | null> {
-  const { readFile } = await import("node:fs/promises");
-  const { join } = await import("node:path");
+/** Lee el catálogo vigente del repositorio, para que el panel no muestre datos viejos. */
+export async function leerCatalogoVivo(): Promise<Producto[] | null> {
+  if (enLocal()) {
+    const { readFile } = await import("node:fs/promises");
+    try {
+      return JSON.parse(await readFile(RUTA_CATALOGO, "utf8"));
+    } catch {
+      return null;
+    }
+  }
+  if (!repoConfigurado()) return null;
+  const crudo = await leerArchivo(RUTA_CATALOGO);
+  if (!crudo) return null;
   try {
-    return await readFile(join(rutaLocal(), "productos.json"), "utf8");
+    return JSON.parse(crudo);
   } catch {
     return null;
   }
 }
 
-async function escribirLocal(contenido: string) {
-  const { mkdir, writeFile } = await import("node:fs/promises");
-  const { join } = await import("node:path");
-  await mkdir(rutaLocal(), { recursive: true });
-  await writeFile(join(rutaLocal(), "productos.json"), contenido, "utf8");
-}
+export type FotoNueva = { nombreArchivo: string; contenidoBase64: string };
 
-/** Devuelve el JSON crudo del catálogo, o null si todavía no se ha guardado nada. */
-export async function leerCatalogoCrudo(): Promise<string | null> {
-  if (!blobConfigurado()) return leerLocal();
+/**
+ * Publica un cambio completo: catálogo, fotos nuevas y fotos retiradas,
+ * todo en un único commit para que se dispare un solo redeploy.
+ */
+export async function publicarCambio({
+  productos,
+  mensaje,
+  fotosNuevas = [],
+  fotosBorradas = [],
+}: {
+  productos: Producto[];
+  mensaje: string;
+  fotosNuevas?: FotoNueva[];
+  fotosBorradas?: string[];
+}): Promise<{ sha: string; url: string } | null> {
+  const catalogo = JSON.stringify(productos, null, 2) + "\n";
 
-  const { list } = await import("@vercel/blob");
-  const { blobs } = await list({ prefix: CLAVE_CATALOGO, limit: 1 });
-  const encontrado = blobs.find((b) => b.pathname === CLAVE_CATALOGO);
-  if (!encontrado) return null;
+  // Las rutas guardadas son públicas (/productos/...); en el repo viven en public/.
+  const aRutaRepo = (publica: string) => "public" + publica;
 
-  // Sin caché: el panel tiene que ver siempre el último guardado.
-  const res = await fetch(encontrado.url, { cache: "no-store" });
-  if (!res.ok) throw new Error(`No se pudo leer el catálogo (${res.status})`);
-  return res.text();
-}
-
-export async function escribirCatalogoCrudo(contenido: string) {
-  if (!blobConfigurado()) return escribirLocal(contenido);
-
-  const { put } = await import("@vercel/blob");
-  await put(CLAVE_CATALOGO, contenido, {
-    access: "public",
-    contentType: "application/json",
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    cacheControlMaxAge: 0,
-  });
-}
-
-/** Borra una foto del almacenamiento. Silencioso si ya no existe. */
-export async function borrarFoto(url: string) {
-  if (!blobConfigurado()) return;
-  const { del } = await import("@vercel/blob");
-  try {
-    await del(url);
-  } catch {
-    // Una foto que ya no está no debe impedir guardar el producto.
+  if (enLocal()) {
+    const { mkdir, writeFile, rm } = await import("node:fs/promises");
+    const { dirname, join } = await import("node:path");
+    await mkdir(dirname(RUTA_CATALOGO), { recursive: true });
+    await writeFile(RUTA_CATALOGO, catalogo, "utf8");
+    for (const foto of fotosNuevas) {
+      const destino = join(CARPETA_FOTOS, foto.nombreArchivo);
+      await mkdir(dirname(destino), { recursive: true });
+      await writeFile(destino, Buffer.from(foto.contenidoBase64, "base64"));
+    }
+    for (const publica of fotosBorradas) {
+      await rm(aRutaRepo(publica), { force: true });
+    }
+    return null;
   }
+
+  return commitear({
+    mensaje,
+    escribir: [
+      { ruta: RUTA_CATALOGO, contenidoBase64: Buffer.from(catalogo, "utf8").toString("base64") },
+      ...fotosNuevas.map((f) => ({
+        ruta: `${CARPETA_FOTOS}/${f.nombreArchivo}`,
+        contenidoBase64: f.contenidoBase64,
+      })),
+    ],
+    borrar: fotosBorradas.map(aRutaRepo),
+  });
 }

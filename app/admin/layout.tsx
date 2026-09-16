@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { adminHabilitado, haySesion } from "@/lib/admin-auth";
-import { blobConfigurado } from "@/lib/almacen-datos";
+import { puedeEscribir, repoDescripcion } from "@/lib/almacen-datos";
 import { IconAlerta, IconMarca } from "@/components/Icons";
 import { salir } from "./acciones";
 
@@ -60,14 +60,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </header>
 
-      {sesion && !blobConfigurado() && (
+      {sesion && !puedeEscribir() && (
         <div className="border-b border-warn-bg bg-warn-bg/25">
           <div className="mx-auto flex max-w-[1200px] items-start gap-3 px-4 py-3 lg:px-8">
             <IconAlerta className="mt-0.5 shrink-0 text-warn" size={16} />
             <p className="text-[13.5px] leading-[1.5] text-warn">
-              Sin almacenamiento configurado. Podés editar la ficha técnica, pero las fotos no se
-              pueden subir y los cambios se guardan solo en este servidor. Creá un store de Vercel
-              Blob y enlazalo al proyecto para que persistan.
+              Falta <span className="font-mono">FC_GITHUB_TOKEN</span>. Sin ese permiso el panel no
+              puede escribir en {repoDescripcion()}, así que no se puede guardar nada todavía.
             </p>
           </div>
         </div>

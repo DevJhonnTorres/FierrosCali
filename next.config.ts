@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    // Las fotos del panel viven en Vercel Blob.
-    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  experimental: {
+    // Las fotos viajan dentro del guardado, ya reducidas en el navegador.
+    serverActions: { bodySizeLimit: "6mb" },
   },
 };
 

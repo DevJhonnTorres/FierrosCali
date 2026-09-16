@@ -1,14 +1,40 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useActionState, useRef, useState } from "react";
-import { upload } from "@vercel/blob/client";
 import type { Producto } from "@/lib/products";
 import { guardarProducto, type EstadoFormulario } from "./acciones";
 import { IconAlerta, IconCerrar, IconSubir } from "@/components/Icons";
 
 const inicial: EstadoFormulario = {};
+
+/** Una foto de la galería: ya publicada en el repo, o recién elegida. */
+type Foto = { id: string; url?: string; nombre?: string; base64?: string; vista: string };
+
+const LADO_MAXIMO = 1600;
+
+/**
+ * Reduce la foto en el navegador antes de mandarla.
+ * Es lo que mantiene el repositorio liviano y el guardado por debajo del
+ * límite de tamaño de las funciones serverless.
+ */
+async function redimensionar(archivo: File): Promise<string> {
+  const bitmap = await createImageBitmap(archivo);
+  const escala = Math.min(1, LADO_MAXIMO / Math.max(bitmap.width, bitmap.height));
+  const ancho = Math.round(bitmap.width * escala);
+  const alto = Math.round(bitmap.height * escala);
+  const lienzo = document.createElement("canvas");
+  lienzo.width = ancho;
+  lienzo.height = alto;
+  const ctx = lienzo.getContext("2d");
+  if (!ctx) throw new Error("El navegador no pudo procesar la imagen.");
+  // Fondo blanco: al pasar a JPEG, lo transparente quedaría negro.
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, ancho, alto);
+  ctx.drawImage(bitmap, 0, 0, ancho, alto);
+  bitmap.close();
+  return lienzo.toDataURL("image/jpeg", 0.85);
+}
 
 const entrada =
   "h-[50px] w-full border border-line-3 bg-surface-2 px-[15px] text-[15px] text-ink placeholder:text-dim-2 focus:border-accent focus:outline-none";
@@ -50,41 +76,53 @@ export function FormularioProducto({
   puedeSubirFotos: boolean;
 }) {
   const [estado, accion, pendiente] = useActionState(guardarProducto, inicial);
-  const [imagenes, setImagenes] = useState<string[]>(producto?.imagenes ?? []);
-  const [subiendo, setSubiendo] = useState(false);
+  const [fotos, setFotos] = useState<Foto[]>(
+    () => (producto?.imagenes ?? []).map((url) => ({ id: url, url, vista: url })),
+  );
+  const [procesando, setProcesando] = useState(false);
   const [errorFoto, setErrorFoto] = useState<string | null>(null);
   const archivoRef = useRef<HTMLInputElement>(null);
 
-  async function subirArchivos(lista: FileList | null) {
+  async function agregarArchivos(lista: FileList | null) {
     if (!lista?.length) return;
     setErrorFoto(null);
-    setSubiendo(true);
+    setProcesando(true);
     try {
-      const subidas: string[] = [];
+      const nuevas: Foto[] = [];
       for (const archivo of Array.from(lista)) {
-        const resultado = await upload(archivo.name, archivo, {
-          access: "public",
-          handleUploadUrl: "/api/admin/subir",
+        const base64 = await redimensionar(archivo);
+        nuevas.push({
+          id: `${archivo.name}-${Date.now()}-${nuevas.length}`,
+          nombre: archivo.name,
+          base64,
+          vista: base64,
         });
-        subidas.push(resultado.url);
       }
-      setImagenes((previas) => [...previas, ...subidas]);
+      setFotos((previas) => [...previas, ...nuevas]);
     } catch (e) {
-      setErrorFoto(e instanceof Error ? e.message : "No se pudo subir la foto.");
+      setErrorFoto(e instanceof Error ? e.message : "No se pudo procesar la foto.");
     } finally {
-      setSubiendo(false);
+      setProcesando(false);
       if (archivoRef.current) archivoRef.current.value = "";
     }
   }
 
-  const quitar = (url: string) => setImagenes((p) => p.filter((u) => u !== url));
-  const hacerPrincipal = (url: string) =>
-    setImagenes((p) => [url, ...p.filter((u) => u !== url)]);
+  const quitar = (id: string) => setFotos((p) => p.filter((f) => f.id !== id));
+  const hacerPrincipal = (id: string) =>
+    setFotos((p) => {
+      const elegida = p.find((f) => f.id === id);
+      return elegida ? [elegida, ...p.filter((f) => f.id !== id)] : p;
+    });
+
+  // Lo que viaja al servidor: el orden manda, la primera es la principal.
+  const galeriaSerializada = JSON.stringify(
+    fotos.map((f) => (f.url ? { url: f.url } : { nombre: f.nombre, base64: f.base64 })),
+  );
 
   return (
     <form action={accion} className="flex flex-col gap-5">
       {producto && <input type="hidden" name="slugOriginal" value={producto.slug} />}
-      <input type="hidden" name="imagenes" value={JSON.stringify(imagenes)} />
+      <input type="hidden" name="fotos" value={galeriaSerializada} />
 
       <Seccion titulo="Identidad">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -126,29 +164,40 @@ export function FormularioProducto({
           <div className="flex gap-3 border-l-[3px] border-warn bg-warn-bg/25 p-4">
             <IconAlerta className="mt-0.5 shrink-0 text-warn" size={16} />
             <p className="text-[13.5px] leading-[1.5] text-warn">
-              Falta el almacenamiento de fotos. Creá un store de Vercel Blob y enlazalo al proyecto.
+              Falta <span className="font-mono">FC_GITHUB_TOKEN</span>. Sin ese permiso no se puede
+              escribir en el repositorio y el guardado va a fallar.
             </p>
           </div>
         )}
 
-        {imagenes.length > 0 && (
+        {fotos.length > 0 && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {imagenes.map((url, i) => (
-              <div key={url} className="flex flex-col gap-2">
+            {fotos.map((foto, i) => (
+              <div key={foto.id} className="flex flex-col gap-2">
                 <div
                   className={`relative aspect-[4/3] overflow-hidden bg-surface-3 ${
                     i === 0 ? "border-2 border-accent" : "border border-line-3"
                   }`}
                 >
-                  <Image src={url} alt={`Foto ${i + 1}`} fill sizes="200px" className="object-contain" />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- la vista previa es un data: URL, que next/image no acepta */}
+                  <img
+                    src={foto.vista}
+                    alt={`Foto ${i + 1}`}
+                    className="absolute inset-0 size-full object-contain"
+                  />
                   <button
                     type="button"
                     aria-label="Quitar foto"
-                    onClick={() => quitar(url)}
+                    onClick={() => quitar(foto.id)}
                     className="absolute right-1 top-1 flex size-7 items-center justify-center bg-bg/85 text-ink transition-colors hover:text-bad"
                   >
                     <IconCerrar size={15} />
                   </button>
+                  {!foto.url && (
+                    <span className="absolute bottom-1 left-1 bg-accent px-1.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase text-bg">
+                      Nueva
+                    </span>
+                  )}
                 </div>
                 {i === 0 ? (
                   <span className="text-center font-mono text-[10.5px] uppercase tracking-[0.1em] text-accent">
@@ -157,7 +206,7 @@ export function FormularioProducto({
                 ) : (
                   <button
                     type="button"
-                    onClick={() => hacerPrincipal(url)}
+                    onClick={() => hacerPrincipal(foto.id)}
                     className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-dim-2 underline underline-offset-4 transition-colors hover:text-accent"
                   >
                     Hacer principal
@@ -178,16 +227,18 @@ export function FormularioProducto({
             type="file"
             multiple
             accept="image/jpeg,image/png,image/webp,image/avif"
-            disabled={!puedeSubirFotos || subiendo}
+            disabled={!puedeSubirFotos || procesando}
             className="sr-only"
-            onChange={(e) => subirArchivos(e.target.files)}
+            onChange={(e) => agregarArchivos(e.target.files)}
           />
           <IconSubir className="shrink-0 text-dim" />
           <span className="flex flex-col gap-1">
             <span className="text-[14.5px] font-semibold text-muted">
-              {subiendo ? "Subiendo…" : "Subir fotos del arma"}
+              {procesando ? "Preparando…" : "Subir fotos del arma"}
             </span>
-            <span className="font-mono text-[12px] text-dim-2">JPG, PNG o WebP · hasta 8 MB cada una</span>
+            <span className="font-mono text-[12px] text-dim-2">
+              JPG, PNG o WebP · se reducen a {LADO_MAXIMO} px antes de guardarse
+            </span>
           </span>
         </label>
 
@@ -285,10 +336,10 @@ export function FormularioProducto({
 
       <div className="flex flex-col gap-3 pb-4 sm:flex-row">
         <button
-          disabled={pendiente || subiendo}
+          disabled={pendiente || procesando}
           className="flex min-h-[52px] items-center justify-center bg-accent px-8 text-[15px] font-bold tracking-[0.02em] text-bg transition-colors hover:bg-accent-hi disabled:opacity-40"
         >
-          {pendiente ? "GUARDANDO…" : producto ? "GUARDAR CAMBIOS" : "AGREGAR AL INVENTARIO"}
+          {pendiente ? "GUARDANDO Y PUBLICANDO…" : producto ? "GUARDAR CAMBIOS" : "AGREGAR AL INVENTARIO"}
         </button>
         <Link
           href="/admin"

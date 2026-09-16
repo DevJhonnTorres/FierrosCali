@@ -38,42 +38,61 @@ npx tsc --noEmit   # tipos
 ## Panel de administración
 
 En `/admin` se gestiona el catálogo: agregar y eliminar modelos, llenar la ficha
-técnica y subir las fotos. Lo que se guarda ahí aparece en la tienda de inmediato.
+técnica y subir las fotos.
+
+### Cómo se publica un cambio
+
+Guardar en el panel **hace un commit en este repositorio**, y ese commit dispara el
+redeploy en Vercel. O sea:
+
+1. Guardás en el panel.
+2. Se escribe `datos/productos.json` y las fotos nuevas en `public/productos/<slug>/`,
+   todo en **un solo commit** para que se dispare un único despliegue.
+3. Vercel reconstruye. La tienda muestra el cambio cuando el build termina,
+   normalmente en uno o dos minutos.
+
+El panel, en cambio, lee el repositorio en vivo: apenas guardás ya ves el cambio ahí,
+aunque el despliegue siga corriendo.
+
+Las fotos se reducen en el navegador a 1600 px y se convierten a JPEG antes de
+enviarse. Eso mantiene el repositorio liviano y el guardado por debajo del límite de
+tamaño de las funciones serverless.
 
 ### Las dos variables de entorno
 
 | Variable | Para qué | Cómo se obtiene |
 | --- | --- | --- |
 | `ADMIN_PASSWORD` | Contraseña del panel | La elegís vos. Sin ella el panel queda **cerrado**, no abierto. |
-| `BLOB_READ_WRITE_TOKEN` | Guardar catálogo y fotos | Vercel la inyecta sola al crear un store de Blob y enlazarlo al proyecto. |
+| `FC_GITHUB_TOKEN` | Permiso para commitear | Token fino de GitHub con **Contents: read and write** sobre este repositorio. |
 
-En Vercel: Storage → Create Database → Blob → conectarlo a este proyecto. El token
-queda puesto sin que haya que copiarlo a mano. `ADMIN_PASSWORD` se agrega en
-Settings → Environment Variables.
+Opcionales: `FC_GITHUB_REPO` (por defecto `DevJhonnTorres/FierrosCali`) y `FC_GITHUB_RAMA`
+(por defecto `main`).
+
+El nombre lleva el prefijo `FC_` a propósito: `GITHUB_TOKEN` a secas choca con tokens
+que ya inyectan otras herramientas, y el panel terminaba intentando escribir con una
+credencial ajena.
 
 ### Cómo se comporta si falta alguna
 
-- **Sin `ADMIN_PASSWORD`**: todo `/admin` responde "Panel deshabilitado" y la ruta de
-  subida devuelve 503. La tienda sigue funcionando normal. Es intencional: la ausencia
-  de contraseña cierra el panel, nunca lo deja sin llave.
-- **Sin `BLOB_READ_WRITE_TOKEN`**: el panel avisa arriba, las fotos no se pueden subir
-  y los cambios se guardan en disco local, que en Vercel no sobrevive al siguiente
-  despliegue. Sirve para desarrollo, no para producción.
+- **Sin `ADMIN_PASSWORD`**: todo `/admin` responde "Panel deshabilitado". La tienda sigue
+  funcionando normal. La ausencia de contraseña cierra el panel, nunca lo deja sin llave.
+- **Sin `FC_GITHUB_TOKEN`**: el panel avisa arriba y el guardado falla con un mensaje
+  claro. No finge haber guardado.
 
-### Dónde viven los datos
+### Desarrollo local
 
-El catálogo es un único JSON en Blob (`catalogo/productos.json`) y cada foto es otro
-blob. Mientras no se haya guardado nada, la tienda muestra el catálogo semilla de
-`lib/products.ts`. Al eliminar un modelo o quitarle una foto, el archivo correspondiente
-se borra del almacenamiento.
+`FC_ALMACEN=local` escribe en el checkout en vez de commitear:
 
-Las fotos se suben desde el navegador directamente al almacenamiento, con un permiso
-temporal que emite `/api/admin/subir` solo si hay sesión abierta. No pasan por la
-función serverless, que tiene un tope de tamaño muy por debajo del de una foto normal.
+```bash
+ADMIN_PASSWORD=loquesea FC_ALMACEN=local npm run dev
+```
+
+Es opt-in explícito. Sin esa variable y sin token, el panel se niega a guardar, que es
+lo correcto: en producción el disco no sobrevive al siguiente despliegue.
 
 ### Seguridad
 
-La sesión es una cookie `httpOnly` firmada con HMAC, derivada de `ADMIN_PASSWORD`:
+La sesión es una cookie `httpOnly` firmada con HMAC derivado de `ADMIN_PASSWORD`:
 cambiar la contraseña invalida las sesiones abiertas. Cada Server Action verifica la
 sesión por su cuenta, porque una acción es alcanzable por POST directo aunque la
 interfaz no la muestre.

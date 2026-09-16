@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { haySesion } from "@/lib/admin-auth";
-import { blobConfigurado } from "@/lib/almacen-datos";
-import { getProducto } from "@/lib/catalogo";
+import { puedeEscribir } from "@/lib/almacen-datos";
+import { getProductosDelRepo } from "@/lib/catalogo";
 import { FormularioProducto } from "../../FormularioProducto";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export default async function EditorPage({ params }: { params: Promise<{ slug: s
 
   const { slug } = await params;
   const esNuevo = slug === "nuevo";
-  const producto = esNuevo ? undefined : await getProducto(slug);
+  const producto = esNuevo ? undefined : (await getProductosDelRepo()).find((p) => p.slug === slug);
   if (!esNuevo && !producto) notFound();
 
   return (
@@ -34,7 +34,7 @@ export default async function EditorPage({ params }: { params: Promise<{ slug: s
         </p>
       </div>
 
-      <FormularioProducto producto={producto} puedeSubirFotos={blobConfigurado()} />
+      <FormularioProducto producto={producto} puedeSubirFotos={puedeEscribir()} />
     </div>
   );
 }

@@ -2,11 +2,20 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { borrarFoto } from "@/lib/almacen-datos";
+import { publicarCambio, puedeEscribir, type FotoNueva } from "@/lib/almacen-datos";
 import { abrirSesion, cerrarSesion, claveCorrecta, exigirAdmin } from "@/lib/admin-auth";
-import { aSlug, getProductos, guardarProductos, slugLibre, type Producto } from "@/lib/catalogo";
+import { aSlug, getProductosDelRepo, slugLibre, type Producto } from "@/lib/catalogo";
 
 export type EstadoFormulario = { error?: string };
+
+/** Una entrada de la galería: o ya estaba publicada, o viene recién subida. */
+type EntradaFoto = { url?: string; nombre?: string; base64?: string };
+
+const EXTENSIONES: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
 
 function campo(f: FormData, nombre: string) {
   const v = f.get(nombre);
@@ -27,22 +36,46 @@ function porLineas(f: FormData, nombre: string) {
     .filter(Boolean);
 }
 
-function imagenesDe(f: FormData) {
-  try {
-    const datos = JSON.parse(campo(f, "imagenes") || "[]");
-    return Array.isArray(datos) ? datos.filter((x): x is string => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-/** Refresca las vistas públicas que dependen del catálogo. */
-function refrescarSitio(slug?: string) {
+function refrescar(slug?: string) {
   revalidatePath("/");
   revalidatePath("/catalogo");
-  revalidatePath("/reserva");
   revalidatePath("/admin");
   if (slug) revalidatePath(`/producto/${slug}`);
+}
+
+/**
+ * Separa la galería enviada en rutas que ya existen y fotos por subir.
+ * Conserva el orden, porque la primera es la principal.
+ */
+function prepararFotos(bruto: string, slug: string) {
+  let entradas: EntradaFoto[] = [];
+  try {
+    const datos = JSON.parse(bruto || "[]");
+    if (Array.isArray(datos)) entradas = datos;
+  } catch {
+    entradas = [];
+  }
+
+  const rutas: string[] = [];
+  const nuevas: FotoNueva[] = [];
+  const marca = Date.now();
+
+  entradas.forEach((entrada, i) => {
+    if (typeof entrada?.url === "string" && entrada.url.startsWith("/productos/")) {
+      rutas.push(entrada.url);
+      return;
+    }
+    if (typeof entrada?.base64 !== "string" || !entrada.base64) return;
+    const coincide = /^data:(image\/[a-z+]+);base64,([\s\S]+)$/.exec(entrada.base64);
+    if (!coincide) return;
+    const ext = EXTENSIONES[coincide[1]];
+    if (!ext) return;
+    const nombreArchivo = `${slug}/${marca}-${i + 1}.${ext}`;
+    nuevas.push({ nombreArchivo, contenidoBase64: coincide[2] });
+    rutas.push(`/productos/${nombreArchivo}`);
+  });
+
+  return { rutas, nuevas };
 }
 
 export async function ingresar(
@@ -66,21 +99,23 @@ export async function guardarProducto(
   formData: FormData,
 ): Promise<EstadoFormulario> {
   await exigirAdmin();
+  if (!puedeEscribir()) {
+    return { error: "Falta FC_GITHUB_TOKEN. Sin ese permiso no se puede escribir en el repositorio." };
+  }
 
   const nombre = campo(formData, "nombre");
   if (!nombre) return { error: "El nombre del modelo es obligatorio." };
 
   const slugOriginal = campo(formData, "slugOriginal");
-  const productos = await getProductos();
+  const productos = await getProductosDelRepo();
   const anterior = slugOriginal ? productos.find((p) => p.slug === slugOriginal) : undefined;
-
   if (slugOriginal && !anterior) return { error: "Ese modelo ya no existe en el inventario." };
 
   const base = aSlug(campo(formData, "slug") || nombre);
   if (!base) return { error: "El nombre no produce una dirección válida. Usá letras o números." };
   const slug = slugLibre(base, productos, anterior?.slug);
 
-  const imagenes = imagenesDe(formData);
+  const { rutas, nuevas } = prepararFotos(campo(formData, "fotos"), slug);
   const tipo = campo(formData, "tipo");
   const estado = campo(formData, "estado");
   const existencias = Number(campo(formData, "existencias") || "0");
@@ -106,34 +141,48 @@ export async function guardarProducto(
     precio: numeroOpcional(formData, "precio"),
     abono: numeroOpcional(formData, "abono"),
     seriales: porLineas(formData, "seriales"),
-    imagenes,
+    imagenes: rutas,
   };
 
   const siguiente = anterior
     ? productos.map((p) => (p.slug === anterior.slug ? producto : p))
     : [producto, ...productos];
 
-  await guardarProductos(siguiente);
+  const retiradas = (anterior?.imagenes ?? []).filter((url) => !rutas.includes(url));
 
-  // Las fotos que el usuario quitó del formulario ya no le sirven a nadie.
-  const retiradas = (anterior?.imagenes ?? []).filter((url) => !imagenes.includes(url));
-  await Promise.all(retiradas.map(borrarFoto));
+  let commit: { sha: string; url: string } | null = null;
+  try {
+    commit = await publicarCambio({
+      productos: siguiente,
+      mensaje: anterior
+        ? `Actualizar ${producto.nombre} desde el panel`
+        : `Agregar ${producto.nombre} al inventario`,
+      fotosNuevas: nuevas,
+      fotosBorradas: retiradas,
+    });
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "No se pudo guardar en el repositorio." };
+  }
 
-  refrescarSitio(slug);
-  if (anterior && anterior.slug !== slug) refrescarSitio(anterior.slug);
-  redirect("/admin?guardado=" + encodeURIComponent(slug));
+  refrescar(slug);
+  if (anterior && anterior.slug !== slug) refrescar(anterior.slug);
+  const sufijo = commit ? "&commit=" + encodeURIComponent(commit.sha) : "";
+  redirect("/admin?guardado=" + encodeURIComponent(producto.nombre) + sufijo);
 }
 
 export async function eliminarProducto(formData: FormData) {
   await exigirAdmin();
   const slug = campo(formData, "slug");
-  const productos = await getProductos();
+  const productos = await getProductosDelRepo();
   const objetivo = productos.find((p) => p.slug === slug);
-  if (!objetivo) redirect("/admin");
+  if (!objetivo || !puedeEscribir()) redirect("/admin");
 
-  await guardarProductos(productos.filter((p) => p.slug !== slug));
-  await Promise.all(objetivo.imagenes.map(borrarFoto));
+  await publicarCambio({
+    productos: productos.filter((p) => p.slug !== slug),
+    mensaje: `Eliminar ${objetivo.nombre} del inventario`,
+    fotosBorradas: objetivo.imagenes,
+  });
 
-  refrescarSitio(slug);
+  refrescar(slug);
   redirect("/admin?eliminado=" + encodeURIComponent(objetivo.nombre));
 }
