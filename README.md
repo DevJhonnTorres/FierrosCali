@@ -97,6 +97,74 @@ cambiar la contraseña invalida las sesiones abiertas. Cada Server Action verifi
 sesión por su cuenta, porque una acción es alcanzable por POST directo aunque la
 interfaz no la muestre.
 
+## Pago, envío y correos
+
+El comprador paga **solo el abono** en línea, con Stripe Checkout. El saldo se paga en
+persona al retirar, porque la entrega del arma es presencial por norma.
+
+### El recorrido
+
+1. En `/reserva` se piden los datos del titular, los de facturación y el punto de retiro.
+   Todo se valida también en el servidor: el formulario es alcanzable por POST directo.
+2. Se crea una sesión de Stripe Checkout por el abono y se redirige a pagar.
+3. Stripe avisa a `/api/stripe/webhook` cuando el pago se completó de verdad.
+4. Ese webhook dispara los dos correos: confirmación al comprador y pedido nuevo al
+   vendedor. Y recién ahí, porque la redirección de vuelta no prueba que se haya pagado
+   y el comprador puede cerrar el navegador antes de volver.
+5. `/reserva/listo` muestra la referencia del pedido.
+
+### Sobre "datos de envío"
+
+No hay envío del arma. El sitio está construido sobre el Decreto 1417 de 2021: la
+entrega es presencial y únicamente al titular del permiso. Lo que se captura es el
+**punto y la fecha de retiro**, más una dirección de **facturación y contacto**.
+
+Si más adelante se quieren enviar accesorios que no son armas (fundas, estuches), eso
+sí admite envío a domicilio y va como un flujo aparte.
+
+### Dónde quedan los pedidos
+
+En **Stripe** y en los **correos**. Los datos personales del comprador (cédula,
+permiso, teléfono) **no se guardan en el repositorio**: el historial de git es
+permanente y esos datos están cubiertos por la Ley 1581 de 2012. El panel de Stripe
+funciona como listado de pedidos, con la referencia como identificador.
+
+### Variables de entorno
+
+| Variable | Para qué |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Crear la sesión de pago |
+| `STRIPE_WEBHOOK_SECRET` | Verificar la firma del webhook |
+| `SMTP_HOST`, `SMTP_PORT` | Servidor de correo (465 usa TLS directo, el resto STARTTLS) |
+| `SMTP_USER`, `SMTP_PASSWORD` | Credenciales del SMTP |
+| `SMTP_DESDE` | Remitente, por ejemplo `Fierros Cali <pedidos@tudominio.co>` |
+| `FC_VENDEDOR_EMAIL` | A dónde llega el aviso de pedido nuevo |
+
+El webhook se registra en Stripe apuntando a `https://TUDOMINIO/api/stripe/webhook`,
+con el evento `checkout.session.completed`.
+
+### Si falta alguna
+
+- **Sin `STRIPE_SECRET_KEY`**: el botón de pago responde con un mensaje que invita a
+  escribir para apartar el serial a mano. No se rompe nada.
+- **Sin `STRIPE_WEBHOOK_SECRET`**: el webhook responde 503 y no procesa nada. Nunca
+  acepta un aviso sin firma válida: si no, cualquiera podría avisar de un pago
+  inexistente y disparar los correos.
+- **Sin SMTP o sin `FC_VENDEDOR_EMAIL`**: el pago se acepta igual y queda registrado el
+  fallo en los logs. No se reintenta, porque reintentar no arregla una variable que falta.
+
+### Dos cosas antes de cobrar de verdad
+
+**Stripe tiene las armas como negocio restringido**, no prohibido: hace falta revisión
+y aprobación explícita de ellos. Abrir la cuenta y empezar a cobrar sin ese visto bueno
+expone a congelamiento con los fondos retenidos. Conviene declararlo de entrada,
+aclarando que lo que se cobra es un abono de reserva y que la entrega es presencial y
+sujeta a permiso.
+
+**El peso colombiano es moneda de dos decimales en Stripe**, así que los montos van en
+centavos. `aCentavos()` en `lib/pedidos.ts` hace la conversión; el precio se carga en
+pesos desde el panel.
+
 ## Datos pendientes
 
 Todo lo que aparece **entre corchetes** en la interfaz es un dato del negocio que falta.
